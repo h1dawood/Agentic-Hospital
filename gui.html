@@ -1,0 +1,3935 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City General Hospital — AI Healthcare System</title>
+    <meta author="ECU ONLY ONE TEAM">
+    <meta name="description" content="City General Hospital's AI Healthcare System - Revolutionizing patient care with cutting-edge AI technology. Experience seamless healthcare management, personalized treatment plans, and enhanced patient outcomes. Join us in transforming healthcare for a healthier future.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-light: #3B82F6;
+            --primary-pale: #EFF6FF;
+            --primary-dark: #1D4ED8;
+            --accent: #F97316;
+            --accent-light: #FDBA74;
+            --accent-dark: #EA580C;
+            --green: #10B981;
+            --yellow: #F59E0B;
+            --red: #EF4444;
+            --bg: #EEF4FF;
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-700: #334155;
+            --gray-900: #0F172A;
+            --shadow: 0 4px 24px rgba(37, 99, 235, .12);
+            --shadow-lg: 0 12px 48px rgba(37, 99, 235, .18);
+            --radius: 16px;
+            --rsm: 10px;
+            --rxs: 6px;
+            --sidebar-w: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--gray-900);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        input,
+        select,
+        textarea {
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+        }
+
+        /* ====== VIEWS ====== */
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* ====== LANDING PAGE ====== */
+        #view-landing {
+            background: var(--bg);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* NAV */
+        .lp-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 60px;
+            background: var(--white);
+            box-shadow: 0 2px 16px rgba(37, 99, 235, .08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .lp-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .lp-logo .logo-icon {
+            background: var(--primary);
+            color: #fff;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+        }
+
+        .lp-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .lp-links a {
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            transition: .2s;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            font-size: .78rem;
+        }
+
+        .lp-links a:hover {
+            color: var(--primary);
+        }
+
+        .lp-nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-search {
+            border: 1.5px solid var(--gray-200);
+            border-radius: 30px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-400);
+        }
+
+        .nav-search i {
+            font-size: .85rem;
+        }
+
+        .btn-browse {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 30px;
+            padding: 10px 26px;
+            font-weight: 600;
+            font-size: .88rem;
+            transition: .2s;
+        }
+
+        .btn-browse:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* HERO */
+        .lp-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            min-height: calc(100vh - 78px);
+            padding: 60px;
+            gap: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            opacity: .18;
+            pointer-events: none;
+        }
+
+        .blob1 {
+            width: 500px;
+            height: 500px;
+            background: var(--primary-light);
+            top: -100px;
+            right: -80px;
+        }
+
+        .blob2 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            bottom: 60px;
+            left: -60px;
+        }
+
+        .blob3 {
+            width: 200px;
+            height: 200px;
+            background: var(--primary);
+            top: 50%;
+            right: 40%;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-pale);
+            color: var(--primary);
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: .82rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1.5px solid rgba(37, 99, 235, .2);
+        }
+
+        .hero-h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.05;
+            color: var(--primary);
+        }
+
+        .hero-h1 span {
+            color: var(--accent);
+        }
+
+        .hero-p {
+            color: var(--gray-500);
+            margin-top: 20px;
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 440px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 36px;
+            align-items: center;
+        }
+
+        .btn-hero-primary {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 30px;
+            padding: 15px 36px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: .3s;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, .35);
+        }
+
+        .btn-hero-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(37, 99, 235, .45);
+        }
+
+        .btn-hero-ghost {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 30px;
+            padding: 13px 30px;
+            font-weight: 600;
+            font-size: .95rem;
+            transition: .3s;
+            background: transparent;
+        }
+
+        .btn-hero-ghost:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* HERO ILLUSTRATION */
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doctor-ring {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F97316 0%, #FDBA74 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(249, 115, 22, .3);
+        }
+
+        .doctor-inner {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 6rem;
+        }
+
+        .floating-icon {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .fi-1 {
+            top: 20px;
+            right: 20px;
+            color: var(--red);
+        }
+
+        .fi-2 {
+            top: 50%;
+            right: -20px;
+            color: var(--primary);
+            transform: translateY(-50%);
+        }
+
+        .fi-3 {
+            bottom: 20px;
+            right: 40px;
+            color: var(--green);
+        }
+
+        .fi-4 {
+            top: 20px;
+            left: 40px;
+            color: var(--accent);
+        }
+
+        .fi-5 {
+            bottom: 20px;
+            left: 20px;
+            color: var(--primary);
+        }
+
+        .floating-dot {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .fd1 {
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            top: -10px;
+            left: 150px;
+        }
+
+        .fd2 {
+            width: 14px;
+            height: 14px;
+            background: var(--red);
+            bottom: 60px;
+            right: -30px;
+        }
+
+        .fd3 {
+            width: 28px;
+            height: 28px;
+            background: var(--primary-pale);
+            top: 80px;
+            left: 10px;
+            border: 3px solid var(--primary);
+        }
+
+        /* FEATURES SECTION */
+        .lp-features {
+            padding: 80px 60px;
+            background: var(--white);
+        }
+
+        .section-label {
+            text-align: center;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-h2 {
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 56px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            transition: .3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: var(--primary-pale);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--gray-900);
+        }
+
+        .feature-card p {
+            font-size: .9rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        /* STATS */
+        .lp-stats {
+            padding: 70px 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 24px;
+        }
+
+        .stat-num {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: .9rem;
+            opacity: .8;
+            margin-top: 4px;
+        }
+
+        /* FOOTER */
+        .lp-footer {
+            background: var(--gray-900);
+            color: var(--gray-400);
+            padding: 40px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* ====== LOGIN PAGE ====== */
+        #view-login {
+            display: none;
+            min-height: 100vh;
+            background: var(--bg);
+            align-items: center;
+            justify-content: center;
+        }
+
+        #view-login.active {
+            display: flex;
+        }
+
+        .login-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 960px;
+            width: 90%;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .login-left {
+            background: linear-gradient(145deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 60px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .login-left h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .login-left p {
+            opacity: .8;
+            font-size: .95rem;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .login-accounts {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .login-acc {
+            background: rgba(255, 255, 255, .12);
+            border-radius: 12px;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        .login-acc .acc-role {
+            font-weight: 700;
+            font-size: .85rem;
+            letter-spacing: .5px;
+        }
+
+        .login-acc .acc-creds {
+            font-size: .8rem;
+            opacity: .75;
+            margin-top: 4px;
+        }
+
+        .login-right {
+            background: var(--white);
+            padding: 60px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-right h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .login-right p {
+            color: var(--gray-500);
+            font-size: .9rem;
+            margin-bottom: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-size: .95rem;
+            transition: .2s;
+            background: var(--gray-50);
+            color: var(--gray-900);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, .1);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .btn-login {
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: .3s;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, .3);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .login-back {
+            margin-top: 16px;
+            text-align: center;
+            font-size: .88rem;
+            color: var(--gray-500);
+        }
+
+        .login-back a {
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            font-size: .9rem;
+        }
+
+        .input-icon-wrap input {
+            padding-left: 40px;
+        }
+
+        /* ====== APP LAYOUT ====== */
+        #view-app {
+            display: none;
+            min-height: 100vh;
+        }
+
+        #view-app.active {
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        #sidebar {
+            width: var(--sidebar-w);
+            min-height: 100vh;
+            background: var(--white);
+            border-right: 2px solid var(--gray-100);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 50;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 2px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo {
+            background: var(--primary);
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .sidebar-brand small {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: .72rem;
+            color: var(--gray-400);
+        }
+
+        .sidebar-user {
+            margin: 16px;
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            overflow: hidden;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: .88rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--gray-900);
+        }
+
+        .user-role {
+            font-size: .75rem;
+            color: var(--gray-400);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 8px 0;
+        }
+
+        .nav-section-label {
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--gray-400);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 16px 20px 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 11px 20px;
+            cursor: pointer;
+            transition: .2s;
+            border-radius: 0;
+            font-size: .9rem;
+            color: var(--gray-500);
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            margin: 2px 0;
+        }
+
+        .nav-item:hover {
+            background: var(--primary-pale);
+            color: var(--primary);
+            border-left-color: transparent;
+        }
+
+        .nav-item.active {
+            background: var(--primary-pale);
+            color: var(--primary);
+            font-weight: 700;
+            border-left-color: var(--primary);
+        }
+
+        .nav-item i {
+            width: 18px;
+            text-align: center;
+            font-size: .95rem;
+        }
+
+        .sidebar-footer {
+            padding: 16px;
+            border-top: 2px solid var(--gray-100);
+        }
+
+        .btn-logout {
+            width: 100%;
+            background: transparent;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            padding: 11px;
+            color: var(--gray-500);
+            font-size: .88rem;
+            font-weight: 600;
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-logout:hover {
+            background: var(--red);
+            color: #fff;
+            border-color: var(--red);
+        }
+
+        /* MAIN AREA */
+        #main-content {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        #topbar {
+            background: var(--white);
+            border-bottom: 2px solid var(--gray-100);
+            padding: 18px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .topbar-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .topbar-date {
+            font-size: .85rem;
+            color: var(--gray-500);
+        }
+
+        #content {
+            padding: 32px;
+            flex: 1;
+        }
+
+        /* ====== CONTENT COMPONENTS ====== */
+        /* Page header */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .page-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+            font-size: .88rem;
+            margin-top: 4px;
+        }
+
+        /* Stat cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 22px 20px;
+            border: 2px solid var(--gray-100);
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card .sc-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+        }
+
+        .sc-blue {
+            background: var(--primary-pale);
+            color: var(--primary);
+        }
+
+        .sc-orange {
+            background: #FFF7ED;
+            color: var(--accent);
+        }
+
+        .sc-green {
+            background: #ECFDF5;
+            color: var(--green);
+        }
+
+        .sc-red {
+            background: #FEF2F2;
+            color: var(--red);
+        }
+
+        .sc-yellow {
+            background: #FFFBEB;
+            color: var(--yellow);
+        }
+
+        .stat-card .sc-num {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .stat-card .sc-label {
+            font-size: .8rem;
+            color: var(--gray-500);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* Data cards / panels */
+        .panel {
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 2px solid var(--gray-100);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 18px 22px;
+            border-bottom: 2px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .panel-body {
+            padding: 22px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: .88rem;
+            transition: .2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, .25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, .25);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 2px solid var(--gray-200);
+            color: var(--gray-600);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: .8rem;
+            border-radius: 8px;
+        }
+
+        .btn-xs {
+            padding: 5px 10px;
+            font-size: .75rem;
+            border-radius: 6px;
+        }
+
+        /* Table */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr {
+            background: var(--gray-50);
+        }
+
+        th {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        td {
+            padding: 13px 16px;
+            font-size: .88rem;
+            color: var(--gray-700);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .badge-blue {
+            background: var(--primary-pale);
+            color: var(--primary);
+        }
+
+        .badge-green {
+            background: #ECFDF5;
+            color: var(--green);
+        }
+
+        .badge-yellow {
+            background: #FFFBEB;
+            color: #B45309;
+        }
+
+        .badge-red {
+            background: #FEF2F2;
+            color: var(--red);
+        }
+
+        .badge-gray {
+            background: var(--gray-100);
+            color: var(--gray-500);
+        }
+
+        .badge-orange {
+            background: #FFF7ED;
+            color: var(--accent);
+        }
+
+        /* Forms */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Search bar */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 10px 16px;
+            transition: .2s;
+        }
+
+        .search-bar i {
+            color: var(--gray-400);
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            flex: 1;
+            font-size: .9rem;
+            color: var(--gray-900);
+        }
+
+        .search-bar:focus-within {
+            border-color: var(--primary);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-400);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 16px;
+            opacity: .4;
+        }
+
+        .empty-state h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--gray-500);
+        }
+
+        .empty-state p {
+            font-size: .85rem;
+        }
+
+        /* Info record card */
+        .record-card {
+            background: var(--bg);
+            border-radius: var(--rsm);
+            padding: 18px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .record-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .record-card .rc-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .record-card .rc-title {
+            font-weight: 700;
+            font-size: .9rem;
+            color: var(--gray-900);
+        }
+
+        .record-card .rc-date {
+            font-size: .78rem;
+            color: var(--gray-400);
+        }
+
+        .record-card .rc-body {
+            font-size: .85rem;
+            color: var(--gray-600);
+            display: grid;
+            gap: 6px;
+        }
+
+        .rc-field {
+            display: flex;
+            gap: 8px;
+        }
+
+        .rc-field strong {
+            min-width: 90px;
+            color: var(--gray-700);
+        }
+
+        /* Appt card */
+        .appt-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--white);
+            border: 2px solid var(--gray-100);
+            border-radius: var(--rsm);
+            padding: 16px;
+            margin-bottom: 10px;
+            transition: .2s;
+        }
+
+        .appt-card:hover {
+            border-color: var(--primary);
+        }
+
+        .appt-date-box {
+            background: var(--primary-pale);
+            color: var(--primary);
+            border-radius: 10px;
+            padding: 10px 14px;
+            text-align: center;
+            min-width: 70px;
+            flex-shrink: 0;
+        }
+
+        .adb-day {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .adb-mon {
+            font-size: .72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .appt-info {
+            flex: 1;
+        }
+
+        .appt-info .ai-title {
+            font-weight: 700;
+            font-size: .9rem;
+            color: var(--gray-900);
+        }
+
+        .appt-info .ai-sub {
+            font-size: .82rem;
+            color: var(--gray-500);
+            margin-top: 3px;
+        }
+
+        .appt-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* CHAT */
+        .chat-wrap {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 200px);
+            min-height: 400px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: var(--gray-50);
+            border-radius: var(--rsm);
+        }
+
+        .chat-bubble {
+            max-width: 72%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+
+        .cb-ai {
+            background: var(--white);
+            color: var(--gray-900);
+            border: 2px solid var(--gray-200);
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .cb-user {
+            background: var(--primary);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+        }
+
+        .cb-label {
+            font-size: .72rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            opacity: .7;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 12px;
+            padding: 16px 0 0;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-size: .9rem;
+            transition: .2s;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, .1);
+        }
+
+        .chat-send {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            width: 50px;
+            height: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send:hover {
+            background: var(--primary-dark);
+        }
+
+        /* AI result box */
+        .ai-result {
+            background: linear-gradient(135deg, var(--primary-pale), #fff);
+            border: 2px solid rgba(37, 99, 235, .2);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-top: 16px;
+        }
+
+        .ai-result h4 {
+            color: var(--primary);
+            font-size: .9rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ai-result p {
+            font-size: .9rem;
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+
+        /* ====== MODAL ====== */
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .6);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        #modal-overlay.active {
+            display: flex;
+        }
+
+        #modal {
+            background: var(--white);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 560px;
+            max-height: 88vh;
+            overflow-y: auto;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, .25);
+        }
+
+        .modal-header {
+            padding: 24px 28px 18px;
+            border-bottom: 2px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 1;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .modal-close {
+            background: var(--gray-100);
+            border: none;
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-500);
+            font-size: .9rem;
+            transition: .2s;
+        }
+
+        .modal-close:hover {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .modal-body {
+            padding: 24px 28px;
+        }
+
+        .modal-footer {
+            padding: 16px 28px 24px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            border-top: 2px solid var(--gray-100);
+            margin-top: 8px;
+        }
+
+        /* MODAL wide */
+        #modal.modal-wide {
+            max-width: 760px;
+        }
+
+        #modal.modal-xl {
+            max-width: 960px;
+        }
+
+        /* TOAST */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 14px 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .18);
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+            max-width: 380px;
+            font-size: .88rem;
+            font-weight: 500;
+            color: var(--gray-800);
+        }
+
+        .toast.success {
+            border-left-color: var(--green);
+        }
+
+        .toast.error {
+            border-left-color: var(--red);
+        }
+
+        .toast.warn {
+            border-left-color: var(--yellow);
+        }
+
+        .toast i {
+            font-size: 1.1rem;
+        }
+
+        .toast.success i {
+            color: var(--green);
+        }
+
+        .toast.error i {
+            color: var(--red);
+        }
+
+        .toast.warn i {
+            color: var(--yellow);
+        }
+
+        .toast-default i {
+            color: var(--primary);
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(37, 99, 235, .2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Misc */
+        .divider {
+            border: none;
+            border-top: 2px solid var(--gray-100);
+            margin: 20px 0;
+        }
+
+        .text-muted {
+            color: var(--gray-400);
+            font-size: .85rem;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gap-2 {
+            gap: 8px;
+        }
+
+        .mt-1 {
+            margin-top: 4px;
+        }
+
+        .mt-2 {
+            margin-top: 8px;
+        }
+
+        .mt-3 {
+            margin-top: 16px;
+        }
+
+        .mt-4 {
+            margin-top: 24px;
+        }
+
+        .mb-3 {
+            margin-bottom: 16px;
+        }
+
+        .fw-bold {
+            font-weight: 700;
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .text-green {
+            color: var(--green);
+        }
+
+        .text-red {
+            color: var(--red);
+        }
+
+        /* Tag cloud for blood types */
+        .blood-badge {
+            background: var(--red);
+            color: #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        /* dept pill */
+        .dept-pill {
+            background: var(--primary-pale);
+            color: var(--primary);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: .78rem;
+            font-weight: 600;
+            border: 1.5px solid rgba(37, 99, 235, .2);
+        }
+
+        /* Patient card in records view */
+        .patient-header-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: var(--radius);
+            padding: 28px;
+            color: #fff;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phc-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            border: 3px solid rgba(255, 255, 255, .4);
+        }
+
+        .phc-info h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .phc-info p {
+            opacity: .8;
+            font-size: .88rem;
+            margin-top: 4px;
+        }
+
+        .phc-tags {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .phc-tag {
+            background: rgba(255, 255, 255, .2);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: .78rem;
+            font-weight: 600;
+        }
+
+        /* Section tabs */
+        .section-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 24px;
+            background: var(--white);
+            padding: 6px;
+            border-radius: 12px;
+            border: 2px solid var(--gray-100);
+            width: fit-content;
+        }
+
+        .stab {
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: .85rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--gray-500);
+            transition: .2s;
+            border: none;
+            background: transparent;
+        }
+
+        .stab.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, .3);
+        }
+
+        .stab:hover:not(.active) {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        /* Diagnosis box */
+        .diag-box {
+            background: var(--bg);
+            border-radius: var(--rsm);
+            padding: 20px;
+            border: 2px solid var(--gray-200);
+            margin-bottom: 12px;
+        }
+
+        .diag-box h4 {
+            color: var(--gray-900);
+            font-size: .92rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .diag-box p {
+            font-size: .88rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-400);
+        }
+
+        /* Floating action button */
+        .fab {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .3s;
+            z-index: 90;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .lp-hero {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-h1 {
+                font-size: 2.8rem;
+            }
+
+            .lp-nav {
+                padding: 16px 24px;
+            }
+
+            .lp-links {
+                display: none;
+            }
+
+            .login-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .login-left {
+                display: none;
+            }
+
+            #sidebar {
+                transform: translateX(-100%);
+                transition: .3s;
+            }
+
+            #sidebar.open {
+                transform: translateX(0);
+            }
+
+            #main-content {
+                margin-left: 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-row,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== LANDING PAGE ==================== -->
+    <div id="view-landing" class="view active">
+        <nav class="lp-nav">
+            <div class="lp-logo">
+                <div class="logo-icon"><i class="fas fa-plus"></i></div>
+                City General
+            </div>
+            <div class="lp-links">
+                <a href="#">Home</a><a href="#">About Us</a><a href="#">Services</a><a href="#">Contact</a><a
+                    href="#">FAQ</a>
+            </div>
+            <div class="lp-nav-actions">
+                <div class="nav-search"><i class="fas fa-search"></i></div>
+                <button class="btn-browse" onclick="showLogin()"><i class="fas fa-arrow-right-to-bracket"></i>
+                    Login</button>
+            </div>
+        </nav>
+
+        <section class="lp-hero">
+            <div class="hero-bg-blob blob1"></div>
+            <div class="hero-bg-blob blob2"></div>
+            <div class="hero-text">
+                <div class="hero-badge" id="hero-badge"><i class="fas fa-shield-heart"></i> Trusted Healthcare Since
+                    2008</div>
+                <h1 class="hero-h1">Medical<br><span>Center</span></h1>
+                <p class="hero-p">A next-generation AI-powered hospital management system for doctors, patients, and
+                    administrators — streamlining care from reception to discharge.</p>
+                <div class="hero-actions">
+                    <button class="btn-hero-primary" onclick="showLogin()"><i class="fas fa-hospital-user"></i> Join
+                        Now</button>
+                    <button class="btn-hero-ghost"
+                        onclick="document.getElementById('lp-features').scrollIntoView({behavior:'smooth'})"><i
+                            class="fas fa-play-circle"></i> Learn More</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="doctor-ring" id="doctor-ring">
+                    <div class="floating-dot fd1"></div>
+                    <div class="floating-dot fd2"></div>
+                    <div class="floating-dot fd3"></div>
+                    <div class="floating-icon fi-1"><i class="fas fa-heart-pulse"></i></div>
+                    <div class="floating-icon fi-2"><i class="fas fa-syringe"></i></div>
+                    <div class="floating-icon fi-3"><i class="fas fa-stethoscope"></i></div>
+                    <div class="floating-icon fi-4"><i class="fas fa-pills"></i></div>
+                    <div class="floating-icon fi-5"><i class="fas fa-shield-virus"></i></div>
+                    <div class="doctor-inner"><i class="fas fa-user-doctor"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lp-features" id="lp-features">
+            <div class="section-label">What We Offer</div>
+            <h2 class="section-h2">World-Class Healthcare Features</h2>
+            <div class="features-grid">
+                <div class="feature-card fc-anim">
+                    <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Smart Scheduling</h3>
+                    <p>Book, manage and track appointments with intelligent conflict detection, ensuring no
+                        double-bookings.</p>
+                </div>
+                <div class="feature-card fc-anim">
+                    <div class="feature-icon"><i class="fas fa-file-medical"></i></div>
+                    <h3>Medical Records</h3>
+                    <p>Comprehensive digital health records with full medical history, diagnoses, and prescriptions.</p>
+                </div>
+                <div class="feature-card fc-anim">
+                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI-Powered Triage</h3>
+                    <p>AI analyzes symptoms and routes patients to the right specialist — faster, smarter care.</p>
+                </div>
+                <div class="feature-card fc-anim">
+                    <div class="feature-icon"><i class="fas fa-building-columns"></i></div>
+                    <h3>Department Management</h3>
+                    <p>Organize departments, assign doctors, and manage the full hospital structure effortlessly.</p>
+                </div>
+                <div class="feature-card fc-anim">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Analytics & Reports</h3>
+                    <p>Real-time statistics and exportable reports to drive data-informed decisions.</p>
+                </div>
+                <div class="feature-card fc-anim">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Role-Based Access</h3>
+                    <p>Secure portals for Admins, Doctors, and Patients with appropriate access controls.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lp-stats">
+            <div class="stats-grid">
+                <div class="stat-item"><span class="stat-num" data-target="5">0</span>
+                    <div class="stat-label">Departments</div>
+                </div>
+                <div class="stat-item"><span class="stat-num" data-target="20">0</span>
+                    <div class="stat-label">Specialist Doctors</div>
+                </div>
+                <div class="stat-item"><span class="stat-num" data-target="500">0</span>
+                    <div class="stat-label">Patients Served</div>
+                </div>
+                <div class="stat-item"><span class="stat-num" data-target="1000">0</span>
+                    <div class="stat-label">Appointments Managed</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="lp-footer">
+            <div class="footer-logo"><i class="fas fa-plus"></i> City General Hospital</div>
+            <div style="font-size:.82rem;">ECU ONLY ONE 2026</div>
+            <div style="display:flex;gap:16px;font-size:1rem;">
+                <i class="fab fa-twitter" style="cursor:pointer"></i>
+                <i class="fab fa-linkedin" style="cursor:pointer"></i>
+                <i class="fab fa-instagram" style="cursor:pointer"></i>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== LOGIN PAGE ==================== -->
+    <div id="view-login" class="view">
+        <div class="login-wrap" id="login-card">
+            <div class="login-left">
+                <div style="font-size:2rem;margin-bottom:20px;"><i class="fas fa-hospital"></i></div>
+                <h2>City General<br>Hospital</h2>
+                <p>Access the AI-powered hospital management system with your credentials.</p>
+                <div class="login-accounts">
+                    <div class="login-acc">
+                        <div class="acc-role"><i class="fas fa-user-shield"></i> Administrator</div>
+                        <div class="acc-creds">admin / admin123</div>
+                    </div>
+                    <div class="login-acc">
+                        <div class="acc-role"><i class="fas fa-user-doctor"></i> Doctor</div>
+                        <div class="acc-creds">alice@hospital.com / doctor123</div>
+                    </div>
+                    <div class="login-acc">
+                        <div class="acc-role"><i class="fas fa-user"></i> Patient</div>
+                        <div class="acc-creds">john@email.com / patient123</div>
+                    </div>
+                </div>
+            </div>
+            <div class="login-right">
+                <h3>Welcome Back</h3>
+                <p>Sign in to access your portal</p>
+                <div class="form-group">
+                    <label>Username / Email</label>
+                    <div class="input-icon-wrap">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-user" placeholder="Enter username or email"
+                            onkeydown="if(event.key==='Enter')doLogin()">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-icon-wrap">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-pass" placeholder="Enter password"
+                            onkeydown="if(event.key==='Enter')doLogin()">
+                    </div>
+                </div>
+                <button class="btn-login" onclick="doLogin()"><i class="fas fa-right-to-bracket"></i> Sign In</button>
+                <div class="login-back"><a onclick="showView('landing')"><i class="fas fa-arrow-left"></i> Back to
+                        Home</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APP LAYOUT ==================== -->
+    <div id="view-app" class="view">
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo"><i class="fas fa-plus"></i></div>
+                <div class="sidebar-brand">City General<small id="sb-role-label">Hospital System</small></div>
+            </div>
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sb-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-info">
+                    <div class="user-name" id="sb-name">User</div>
+                    <div class="user-role" id="sb-role">Role</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav"></nav>
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Sign
+                    Out</button>
+            </div>
+        </aside>
+
+        <div id="main-content">
+            <div id="topbar">
+                <div class="topbar-title" id="topbar-title">Dashboard</div>
+                <div class="topbar-actions">
+                    <div class="topbar-date" id="topbar-date"></div>
+                </div>
+            </div>
+            <div id="content"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ==================== -->
+    <div id="modal-overlay">
+        <div id="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOASTS ==================== -->
+    <div id="toast-container"></div>
+
+    <script>
+        // ========================================================
+        //  DATA LAYER — localStorage
+        // ========================================================
+        const STORE_KEY = 'cgh_data';
+
+        let DB = {
+            departments: [], doctors: [], patients: [], appointments: [], records: [],
+            counters: { dept: 1, doc: 1, pat: 1, appt: 1, rec: 1 }
+        };
+
+        function dbLoad() {
+            const raw = localStorage.getItem(STORE_KEY);
+            if (raw) { try { DB = JSON.parse(raw); } catch (e) { } }
+        }
+        function dbSave() {
+            localStorage.setItem(STORE_KEY, JSON.stringify(DB));
+        }
+        function dbReset() {
+            localStorage.removeItem(STORE_KEY);
+            DB = { departments: [], doctors: [], patients: [], appointments: [], records: [], counters: { dept: 1, doc: 1, pat: 1, appt: 1, rec: 1 } };
+            seedData();
+            dbSave();
+            toast('Data reset to defaults', 'success');
+        }
+
+        // ========================================================
+        //  SEED DATA (mirrors C++ main())
+        // ========================================================
+        function seedData() {
+            if (DB.departments.length > 0) return;
+
+            // Departments
+            ['Cardiology|Block A, Floor 2', 'Neurology|Block B, Floor 3', 'Orthopedics|Block C, Floor 1',
+                'Pediatrics|Block A, Floor 1', 'General|Block B, Floor 1'].forEach(d => {
+                    const [name, loc] = d.split('|');
+                    DB.departments.push({ id: DB.counters.dept++, name, location: loc });
+                });
+
+            // Doctors
+            [
+                { name: 'Alice Johansson', age: 45, phone: '555-1001', email: 'alice@hospital.com', spec: 'Cardiologist', deptId: 1, fee: 150 },
+                { name: 'Bob Martinez', age: 38, phone: '555-1002', email: 'bob@hospital.com', spec: 'Neurologist', deptId: 2, fee: 175 },
+                { name: 'Carol Pham', age: 50, phone: '555-1003', email: 'carol@hospital.com', spec: 'Orthopedic', deptId: 3, fee: 200 },
+                { name: 'David Osei', age: 35, phone: '555-1004', email: 'david@hospital.com', spec: 'Pediatrician', deptId: 4, fee: 120 },
+                { name: 'Eve General', age: 40, phone: '555-1005', email: 'eve@hospital.com', spec: 'General Practitioner', deptId: 5, fee: 100 },
+            ].forEach(d => { DB.doctors.push({ id: DB.counters.doc++, ...d }); });
+
+            // Patients
+            [
+                { name: 'John Smith', age: 32, phone: '555-2001', email: 'john@email.com', blood: 'O+', address: '12 Elm Street' },
+                { name: 'Sara Lee', age: 27, phone: '555-2002', email: 'sara@email.com', blood: 'A-', address: '34 Oak Avenue' },
+                { name: 'Mike Johnson', age: 55, phone: '555-2003', email: 'mike@email.com', blood: 'B+', address: '56 Pine Road' },
+            ].forEach(p => { DB.patients.push({ id: DB.counters.pat++, ...p }); });
+
+            // Appointments
+            DB.appointments.push({ id: DB.counters.appt++, patientId: 1, doctorId: 1, day: 15, month: 6, year: 2025, hour: 9, minute: 0, status: 'Scheduled', reason: 'Chest pain follow-up' });
+            DB.appointments.push({ id: DB.counters.appt++, patientId: 2, doctorId: 2, day: 15, month: 6, year: 2025, hour: 10, minute: 0, status: 'Scheduled', reason: 'Migraine evaluation' });
+
+            // Medical record
+            DB.records.push({
+                id: DB.counters.rec++, patientId: 1, doctorId: 1, day: 10, month: 5, year: 2025, hour: 9, minute: 0,
+                diagnosis: 'Hypertension Stage 1', prescription: 'Lisinopril 10mg daily', notes: 'Advised sodium reduction and regular exercise.'
+            });
+
+            dbSave();
+        }
+
+        // ========================================================
+        //  HELPERS
+        // ========================================================
+        function fmtDt(r) {
+            return `${String(r.day).padStart(2, '0')}/${String(r.month).padStart(2, '0')}/${r.year} ${String(r.hour).padStart(2, '0')}:${String(r.minute).padStart(2, '0')}`;
+        }
+        function fmtDate(r) { return `${String(r.day).padStart(2, '0')}/${String(r.month).padStart(2, '0')}/${r.year}`; }
+        function getDept(id) { return DB.departments.find(d => d.id === id) || { name: 'Unknown', location: '-' }; }
+        function getDoc(id) { return DB.doctors.find(d => d.id === id) || { name: 'Unknown', spec: '-' }; }
+        function getPat(id) { return DB.patients.find(p => p.id === id) || { name: 'Unknown' }; }
+        function dtToMins(r) { return ((r.year * 12 + r.month) * 31 + r.day) * 1440 + r.hour * 60 + r.minute; }
+        function dtOverlap(a, b) { return Math.abs(dtToMins(a) - dtToMins(b)) < 30; }
+        function nowDt() {
+            const n = new Date();
+            return { day: n.getDate(), month: n.getMonth() + 1, year: n.getFullYear(), hour: n.getHours(), minute: n.getMinutes() };
+        }
+        function badgeAppt(status) {
+            if (status === 'Scheduled') return `<span class="badge badge-blue"><i class="fas fa-clock"></i>${status}</span>`;
+            if (status === 'Completed') return `<span class="badge badge-green"><i class="fas fa-check"></i>${status}</span>`;
+            return `<span class="badge badge-red"><i class="fas fa-xmark"></i>${status}</span>`;
+        }
+        function esc(s) { return String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+        // ========================================================
+        //  TOAST
+        // ========================================================
+        function toast(msg, type = 'info') {
+            const icons = { success: 'fa-circle-check', error: 'fa-circle-exclamation', warn: 'fa-triangle-exclamation', info: 'fa-circle-info' };
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            el.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${esc(msg)}</span>`;
+            document.getElementById('toast-container').appendChild(el);
+            gsap.fromTo(el, { x: 100, opacity: 0 }, { x: 0, opacity: 1, duration: .4, ease: 'power3.out' });
+            setTimeout(() => { gsap.to(el, { x: 100, opacity: 0, duration: .3, onComplete: () => el.remove() }); }, 3500);
+        }
+
+        // ========================================================
+        //  MODAL
+        // ========================================================
+        let modalSubmitCb = null;
+
+        function openModal(title, bodyHtml, footerHtml = '', wide = false, xl = false) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+            document.getElementById('modal-footer').innerHTML = footerHtml || `<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>`;
+            const modal = document.getElementById('modal');
+            modal.className = xl ? 'modal-xl' : (wide ? 'modal-wide' : '');
+            const ov = document.getElementById('modal-overlay');
+            ov.classList.add('active');
+            gsap.fromTo(modal, { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(1.4)' });
+        }
+        function closeModal() {
+            const ov = document.getElementById('modal-overlay');
+            const modal = document.getElementById('modal');
+            gsap.to(modal, { scale: .85, opacity: 0, duration: .25, onComplete: () => { ov.classList.remove('active'); } });
+        }
+        document.getElementById('modal-overlay').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+
+        // ========================================================
+        //  NAVIGATION / ROUTING
+        // ========================================================
+        let currentUser = null; // {role, id, name}
+        let currentSection = '';
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        function showView(id) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const v = document.getElementById('view-' + id);
+            if (v) { v.classList.add('active'); }
+        }
+
+        function showLogin() {
+            showView('login');
+            gsap.fromTo('#login-card', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' });
+        }
+
+        function logout() {
+            currentUser = null;
+            showView('landing');
+            gsap.fromTo('#view-landing', { opacity: 0 }, { opacity: 1, duration: .4 });
+        }
+
+        function doLogin() {
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+
+            if (u === 'admin' && p === 'admin123') {
+                currentUser = { role: 'admin', id: 0, name: 'Administrator' };
+            } else {
+                const doc = DB.doctors.find(d => d.email === u);
+                if (doc && p === 'doctor123') { currentUser = { role: 'doctor', id: doc.id, name: doc.name }; }
+                else {
+                    const pat = DB.patients.find(p2 => p2.email === u);
+                    if (pat && p === 'patient123') { currentUser = { role: 'patient', id: pat.id, name: pat.name }; }
+                    else { toast('Invalid credentials. Please try again.', 'error'); return; }
+                }
+            }
+
+            // Setup sidebar
+            document.getElementById('sb-name').textContent = currentUser.name;
+            document.getElementById('sb-role').textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+            document.getElementById('sb-role-label').textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1) + ' Portal';
+            const avatarIcons = { admin: 'fa-user-shield', doctor: 'fa-user-doctor', patient: 'fa-user' };
+            document.getElementById('sb-avatar').innerHTML = `<i class="fas ${avatarIcons[currentUser.role]}"></i>`;
+
+            const n = new Date();
+            document.getElementById('topbar-date').textContent = `${MONTHS[n.getMonth()]} ${n.getDate()}, ${n.getFullYear()}`;
+
+            buildSidebar();
+            showView('app');
+            gsap.fromTo('#sidebar', { x: -260, opacity: 0 }, { x: 0, opacity: 1, duration: .5, ease: 'power3.out' });
+            gsap.fromTo('#main-content', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .5, delay: .15, ease: 'power3.out' });
+            navTo(currentUser.role === 'admin' ? 'dashboard' : currentUser.role === 'doctor' ? 'doc-dashboard' : 'pat-dashboard');
+        }
+
+        // ========================================================
+        //  SIDEBAR NAVIGATION BUILDER
+        // ========================================================
+        const adminNav = [
+            { section: 'Main' },
+            { id: 'dashboard', icon: 'fa-chart-pie', label: 'Dashboard' },
+            { section: 'Patients' },
+            { id: 'pat-list', icon: 'fa-users', label: 'All Patients' },
+            { id: 'pat-add', icon: 'fa-user-plus', label: 'Add Patient' },
+            { id: 'pat-search', icon: 'fa-magnifying-glass', label: 'Search Patients' },
+            { section: 'Doctors' },
+            { id: 'doc-list', icon: 'fa-user-doctor', label: 'All Doctors' },
+            { id: 'doc-add', icon: 'fa-user-plus', label: 'Add Doctor' },
+            { id: 'doc-search', icon: 'fa-stethoscope', label: 'Search by Specialty' },
+            { section: 'Appointments' },
+            { id: 'appt-list', icon: 'fa-calendar-days', label: 'All Appointments' },
+            { id: 'appt-schedule', icon: 'fa-calendar-plus', label: 'Schedule Appointment' },
+            { section: 'Medical Records' },
+            { id: 'rec-list', icon: 'fa-file-medical', label: 'All Records' },
+            { id: 'rec-add', icon: 'fa-notes-medical', label: 'Add Record' },
+            { section: 'Hospital' },
+            { id: 'dept-list', icon: 'fa-building-columns', label: 'Departments' },
+            { id: 'dept-add', icon: 'fa-plus', label: 'Add Department' },
+            { id: 'report', icon: 'fa-chart-bar', label: 'Statistics & Reports' },
+        ];
+        const doctorNav = [
+            { section: 'Main' },
+            { id: 'doc-dashboard', icon: 'fa-chart-pie', label: 'My Dashboard' },
+            { id: 'doc-schedule', icon: 'fa-calendar-check', label: 'My Schedule' },
+            { section: 'Consultation' },
+            { id: 'doc-consult', icon: 'fa-comment-medical', label: 'Start Consultation' },
+            { id: 'doc-ai', icon: 'fa-robot', label: 'AI Diagnosis Tool' },
+            { section: 'Records' },
+            { id: 'doc-patients', icon: 'fa-users', label: 'View Patient Files' },
+            { id: 'doc-rec-add', icon: 'fa-notes-medical', label: 'Add Manual Record' },
+            { section: 'Settings' },
+            { id: 'doc-update-fee', icon: 'fa-dollar-sign', label: 'Update My Fee' },
+        ];
+        const patientNav = [
+            { section: 'Main' },
+            { id: 'pat-dashboard', icon: 'fa-chart-pie', label: 'My Dashboard' },
+            { section: 'Appointments' },
+            { id: 'pat-appts', icon: 'fa-calendar-check', label: 'My Appointments' },
+            { id: 'pat-book', icon: 'fa-calendar-plus', label: 'Book Appointment' },
+            { section: 'Health' },
+            { id: 'pat-records', icon: 'fa-file-medical', label: 'My Medical Records' },
+            { id: 'pat-visit', icon: 'fa-hospital', label: 'AI Hospital Visit' },
+            { id: 'pat-ai-summary', icon: 'fa-robot', label: 'AI Health Summary' },
+        ];
+
+        function buildSidebar() {
+            const nav = { admin: adminNav, doctor: doctorNav, patient: patientNav }[currentUser.role];
+            const el = document.getElementById('sidebar-nav');
+            el.innerHTML = nav.map(item => {
+                if (item.section) return `<div class="nav-section-label">${item.section}</div>`;
+                return `<div class="nav-item" id="nav-${item.id}" onclick="navTo('${item.id}')">
+      <i class="fas ${item.icon}"></i>${item.label}
+    </div>`;
+            }).join('');
+        }
+
+        function navTo(id) {
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            const el = document.getElementById('nav-' + id);
+            if (el) el.classList.add('active');
+            currentSection = id;
+            const titles = {
+                'dashboard': 'Dashboard', 'pat-list': 'Patients', 'pat-add': 'Add Patient', 'pat-search': 'Search Patients',
+                'doc-list': 'Doctors', 'doc-add': 'Add Doctor', 'doc-search': 'Search Doctors',
+                'appt-list': 'Appointments', 'appt-schedule': 'Schedule Appointment', 'rec-list': 'Medical Records',
+                'rec-add': 'Add Record', 'dept-list': 'Departments', 'dept-add': 'Add Department', 'report': 'Reports',
+                'doc-dashboard': 'My Dashboard', 'doc-schedule': 'My Schedule', 'doc-consult': 'Start Consultation',
+                'doc-ai': 'AI Diagnosis Tool', 'doc-patients': 'Patient Files', 'doc-rec-add': 'Add Record', 'doc-update-fee': 'Update Fee',
+                'pat-dashboard': 'My Dashboard', 'pat-appts': 'My Appointments', 'pat-book': 'Book Appointment',
+                'pat-records': 'My Medical Records', 'pat-visit': 'AI Hospital Visit', 'pat-ai-summary': 'AI Health Summary',
+            };
+            document.getElementById('topbar-title').textContent = titles[id] || id;
+            const sectionFns = {
+                'dashboard': renderAdminDash, 'pat-list': renderPatList, 'pat-add': renderPatAdd,
+                'pat-search': renderPatSearch, 'doc-list': renderDocList, 'doc-add': renderDocAdd,
+                'doc-search': renderDocSearch, 'appt-list': renderApptList, 'appt-schedule': renderApptSchedule,
+                'rec-list': renderRecList, 'rec-add': renderRecAdd, 'dept-list': renderDeptList, 'dept-add': renderDeptAdd,
+                'report': renderReport,
+                'doc-dashboard': renderDocDash, 'doc-schedule': renderDocSchedule, 'doc-consult': renderDocConsult,
+                'doc-ai': renderDocAI, 'doc-patients': renderDocPatients, 'doc-rec-add': renderDocRecAdd, 'doc-update-fee': renderDocUpdateFee,
+                'pat-dashboard': renderPatDash, 'pat-appts': renderPatAppts, 'pat-book': renderPatBook,
+                'pat-records': renderPatRecords, 'pat-visit': renderPatVisit, 'pat-ai-summary': renderPatAISummary,
+            };
+            const fn = sectionFns[id];
+            if (fn) { fn(); animateContent(); }
+        }
+
+        function animateContent() {
+            gsap.fromTo('#content', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .35, ease: 'power2.out' });
+        }
+
+        function setContent(html) {
+            document.getElementById('content').innerHTML = html;
+        }
+
+        // ========================================================
+        //  TABLE BUILDER
+        // ========================================================
+        function makeTable(cols, rows, emptyMsg = 'No records found') {
+            if (!rows || !rows.length) {
+                return `<div class="empty-state"><i class="fas fa-inbox"></i><h4>${emptyMsg}</h4><p>No data to display.</p></div>`;
+            }
+            return `<div class="table-wrap panel">
+    <table>
+      <thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+      <tbody>${rows.join('')}</tbody>
+    </table>
+  </div>`;
+        }
+
+        // ========================================================
+        //  ADMIN — DASHBOARD
+        // ========================================================
+        function renderAdminDash() {
+            const sched = DB.appointments.filter(a => a.status === 'Scheduled').length;
+            const comp = DB.appointments.filter(a => a.status === 'Completed').length;
+            const canc = DB.appointments.filter(a => a.status === 'Cancelled').length;
+            setContent(`
+    <div class="page-header">
+      <div><h2>Hospital Overview</h2><p>City General Hospital — Admin Dashboard</p></div>
+      <button class="btn btn-ghost btn-sm" onclick="dbReset()"><i class="fas fa-rotate-left"></i> Reset Data</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="sc-icon sc-blue"><i class="fas fa-building-columns"></i></div><div class="sc-num anim-num" data-val="${DB.departments.length}">0</div><div class="sc-label">Departments</div></div>
+      <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-user-doctor"></i></div><div class="sc-num anim-num" data-val="${DB.doctors.length}">0</div><div class="sc-label">Doctors</div></div>
+      <div class="stat-card"><div class="sc-icon sc-blue"><i class="fas fa-users"></i></div><div class="sc-num anim-num" data-val="${DB.patients.length}">0</div><div class="sc-label">Patients</div></div>
+      <div class="stat-card"><div class="sc-icon sc-yellow"><i class="fas fa-clock"></i></div><div class="sc-num anim-num" data-val="${sched}">0</div><div class="sc-label">Scheduled</div></div>
+      <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-check-circle"></i></div><div class="sc-num anim-num" data-val="${comp}">0</div><div class="sc-label">Completed</div></div>
+      <div class="stat-card"><div class="sc-icon sc-red"><i class="fas fa-xmark"></i></div><div class="sc-num anim-num" data-val="${canc}">0</div><div class="sc-label">Cancelled</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px;">
+      <div class="panel">
+        <div class="panel-header"><h3><i class="fas fa-calendar-check" style="color:var(--primary)"></i> Recent Appointments</h3></div>
+        <div class="panel-body" style="padding:0;">
+          ${DB.appointments.slice(-5).reverse().map(a => `
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--gray-100);">
+              <div>
+                <div style="font-weight:600;font-size:.88rem;">${esc(getPat(a.patientId).name)} → Dr.${esc(getDoc(a.doctorId).name)}</div>
+                <div style="font-size:.78rem;color:var(--gray-400);">${fmtDt(a)} — ${esc(a.reason)}</div>
+              </div>
+              ${badgeAppt(a.status)}
+            </div>
+          `).join('') || '<div class="empty-state" style="padding:30px"><i class="fas fa-calendar"></i><p>No appointments yet</p></div>'}
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h3><i class="fas fa-user-doctor" style="color:var(--green)"></i> Doctors on Staff</h3></div>
+        <div class="panel-body" style="padding:0;">
+          ${DB.doctors.map(d => `
+            <div style="display:flex;align-items:center;gap:14px;padding:13px 20px;border-bottom:1px solid var(--gray-100);">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--primary-pale);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;"><i class="fas fa-user-doctor"></i></div>
+              <div style="flex:1;"><div style="font-weight:600;font-size:.88rem;">${esc(d.name)}</div><div style="font-size:.78rem;color:var(--gray-400);">${esc(d.spec)}</div></div>
+              <span class="dept-pill">${esc(getDept(d.deptId).name)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `);
+            // Animate stat numbers
+            setTimeout(() => {
+                document.querySelectorAll('.anim-num').forEach(el => {
+                    const target = parseInt(el.dataset.val) || 0;
+                    gsap.to({ val: 0 }, { val: target, duration: 1.2, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(this.targets()[0].val); } });
+                });
+                gsap.fromTo('.stat-card', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .07, ease: 'power2.out' });
+            }, 50);
+        }
+
+        // ========================================================
+        //  ADMIN — PATIENTS
+        // ========================================================
+        function renderPatList() {
+            const rows = DB.patients.map(p => `<tr>
+    <td><span style="font-weight:700;color:var(--primary)">#${p.id}</span></td>
+    <td><div style="font-weight:600">${esc(p.name)}</div><div style="font-size:.78rem;color:var(--gray-400)">${esc(p.email)}</div></td>
+    <td>${p.age}</td>
+    <td><span class="blood-badge">${esc(p.blood)}</span></td>
+    <td>${esc(p.phone)}</td>
+    <td style="font-size:.82rem;color:var(--gray-500)">${esc(p.address)}</td>
+    <td>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-primary btn-xs" onclick="viewPatHistory(${p.id})"><i class="fas fa-folder-open"></i></button>
+        <button class="btn btn-ghost btn-xs" onclick="openUpdateAddr(${p.id})"><i class="fas fa-map-marker-alt"></i></button>
+        <button class="btn btn-ghost btn-xs" onclick="searchPatHistModal(${p.id})"><i class="fas fa-search"></i></button>
+      </div>
+    </td>
+  </tr>`);
+            setContent(`
+    <div class="page-header">
+      <div><h2>All Patients</h2><p>${DB.patients.length} registered patients</p></div>
+      <button class="btn btn-primary" onclick="navTo('pat-add')"><i class="fas fa-plus"></i> Add Patient</button>
+    </div>
+    ${makeTable(['ID', 'Patient', 'Age', 'Blood', 'Phone', 'Address', 'Actions'], rows, 'No patients registered')}
+  `);
+            gsap.fromTo('tr', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .3, stagger: .04, ease: 'power2.out', delay: .1 });
+        }
+
+        function renderPatAdd() {
+            setContent(`
+    <div class="page-header"><div><h2>Add New Patient</h2><p>Register a new patient in the system</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" id="f-pname" placeholder="John Smith"></div>
+        <div class="form-group"><label>Age</label><input type="number" id="f-page" placeholder="30" min="1" max="150"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label><input type="text" id="f-pphone" placeholder="555-0000"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="f-pemail" placeholder="patient@email.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Blood Type</label>
+          <select id="f-pblood">
+            <option value="">Select blood type</option>
+            ${['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(b => `<option value="${b}">${b}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group"><label>Address</label><input type="text" id="f-paddr" placeholder="123 Main Street"></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button class="btn btn-primary" onclick="submitAddPatient()"><i class="fas fa-user-plus"></i> Register Patient</button>
+        <button class="btn btn-ghost" onclick="navTo('pat-list')">Cancel</button>
+      </div>
+    </div></div>
+  `);
+        }
+
+        function submitAddPatient() {
+            const name = document.getElementById('f-pname').value.trim();
+            const age = parseInt(document.getElementById('f-page').value);
+            const phone = document.getElementById('f-pphone').value.trim();
+            const email = document.getElementById('f-pemail').value.trim();
+            const blood = document.getElementById('f-pblood').value;
+            const addr = document.getElementById('f-paddr').value.trim();
+            if (!name) { toast('Name is required', 'error'); return; }
+            if (!age || age < 1 || age > 150) { toast('Valid age (1-150) required', 'error'); return; }
+            if (!blood) { toast('Blood type required', 'error'); return; }
+            DB.patients.push({ id: DB.counters.pat++, name, age, phone, email, blood, address: addr });
+            dbSave(); toast(`Patient "${name}" registered successfully`, 'success'); navTo('pat-list');
+        }
+
+        function renderPatSearch() {
+            setContent(`
+    <div class="page-header"><div><h2>Search Patients</h2><p>Find patients by name</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div style="display:flex;gap:12px;margin-bottom:20px;">
+        <div class="search-bar" style="flex:1;"><i class="fas fa-search"></i><input type="text" id="pat-kw" placeholder="Search by name..." oninput="doPatSearch()"></div>
+      </div>
+      <div id="pat-search-results"></div>
+    </div></div>
+  `);
+        }
+
+        function doPatSearch() {
+            const kw = document.getElementById('pat-kw').value.toLowerCase();
+            const res = DB.patients.filter(p => p.name.toLowerCase().includes(kw));
+            const rows = res.map(p => `<tr>
+    <td><span style="font-weight:700;color:var(--primary)">#${p.id}</span></td>
+    <td><div style="font-weight:600">${esc(p.name)}</div><div style="font-size:.78rem;color:var(--gray-400)">${esc(p.email)}</div></td>
+    <td>${p.age}</td><td><span class="blood-badge">${esc(p.blood)}</span></td>
+    <td><button class="btn btn-primary btn-xs" onclick="viewPatHistory(${p.id})"><i class="fas fa-folder-open"></i> View</button></td>
+  </tr>`);
+            document.getElementById('pat-search-results').innerHTML = makeTable(['ID', 'Name', 'Age', 'Blood', 'Action'], rows);
+        }
+
+        function viewPatHistory(id) {
+            const p = DB.patients.find(pt => pt.id === id);
+            if (!p) { toast('Patient not found', 'error'); return; }
+            const recs = DB.records.filter(r => r.patientId === id);
+            const appts = DB.appointments.filter(a => a.patientId === id);
+            openModal(`Patient File — ${p.name}`, `
+    <div class="patient-header-card">
+      <div class="phc-avatar"><i class="fas fa-user"></i></div>
+      <div class="phc-info">
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.email)} | ${esc(p.phone)}</p>
+        <div class="phc-tags">
+          <span class="phc-tag"><i class="fas fa-cake-candles"></i> Age ${p.age}</span>
+          <span class="phc-tag"><i class="fas fa-droplet"></i> ${esc(p.blood)}</span>
+          <span class="phc-tag"><i class="fas fa-location-dot"></i> ${esc(p.address)}</span>
+        </div>
+      </div>
+    </div>
+    <h4 style="margin-bottom:12px;color:var(--gray-700)"><i class="fas fa-file-medical" style="color:var(--primary)"></i> Medical Records (${recs.length})</h4>
+    ${recs.length ? recs.map(r => `<div class="record-card">
+      <div class="rc-head"><span class="rc-title">Rec #${r.id} — Dr.${esc(getDoc(r.doctorId).name)}</span><span class="rc-date">${fmtDt(r)}</span></div>
+      <div class="rc-body">
+        <div class="rc-field"><strong>Diagnosis:</strong>${esc(r.diagnosis)}</div>
+        <div class="rc-field"><strong>Prescription:</strong>${esc(r.prescription)}</div>
+        <div class="rc-field"><strong>Notes:</strong>${esc(r.notes)}</div>
+      </div>
+    </div>`).join('') : '<div class="empty-state" style="padding:24px"><i class="fas fa-file-circle-xmark"></i><p>No medical records</p></div>'}
+    <h4 style="margin-top:20px;margin-bottom:12px;color:var(--gray-700)"><i class="fas fa-calendar" style="color:var(--accent)"></i> Appointments (${appts.length})</h4>
+    ${appts.length ? appts.map(a => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg);border-radius:8px;margin-bottom:6px;font-size:.85rem;">
+      <span><i class="fas fa-calendar"></i> ${fmtDt(a)} — Dr.${esc(getDoc(a.doctorId).name)}</span>${badgeAppt(a.status)}
+    </div>`).join('') : '<div class="empty-state" style="padding:20px"><i class="fas fa-calendar-xmark"></i><p>No appointments</p></div>'}
+  `, '', `<button class="btn btn-ghost" onclick="closeModal()">Close</button>`, true);
+        }
+
+        function openUpdateAddr(id) {
+            const p = DB.patients.find(pt => pt.id === id);
+            openModal('Update Patient Address', `
+    <div class="form-group"><label>Patient</label><input type="text" value="${esc(p.name)}" disabled style="background:var(--gray-100)"></div>
+    <div class="form-group"><label>New Address</label><input type="text" id="m-addr" value="${esc(p.address)}" placeholder="New address"></div>
+  `, '', false);
+            document.getElementById('modal-footer').innerHTML = `
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="submitUpdateAddr(${id})"><i class="fas fa-save"></i> Update</button>`;
+        }
+        function submitUpdateAddr(id) {
+            const addr = document.getElementById('m-addr').value.trim();
+            if (!addr) { toast('Address cannot be empty', 'error'); return; }
+            const p = DB.patients.find(pt => pt.id === id);
+            p.address = addr; dbSave(); closeModal(); toast('Address updated', 'success'); renderPatList();
+        }
+
+        function searchPatHistModal(id) {
+            const p = DB.patients.find(pt => pt.id === id);
+            openModal(`Search History — ${p.name}`, `
+    <div class="form-group"><label>Diagnosis Keyword</label><input type="text" id="m-hist-kw" placeholder="e.g. hypertension" oninput="doHistSearch(${id})"></div>
+    <div id="hist-results"></div>
+  `, '', false);
+            document.getElementById('modal-footer').innerHTML = `<button class="btn btn-ghost" onclick="closeModal()">Close</button>`;
+        }
+        function doHistSearch(patId) {
+            const kw = document.getElementById('m-hist-kw').value.toLowerCase();
+            const recs = DB.records.filter(r => r.patientId === patId && r.diagnosis.toLowerCase().includes(kw));
+            document.getElementById('hist-results').innerHTML = recs.length ? recs.map(r => `<div class="record-card">
+    <div class="rc-head"><span class="rc-title">Rec #${r.id}</span><span class="rc-date">${fmtDate(r)}</span></div>
+    <div class="rc-body">
+      <div class="rc-field"><strong>Diagnosis:</strong>${esc(r.diagnosis)}</div>
+      <div class="rc-field"><strong>Rx:</strong>${esc(r.prescription)}</div>
+    </div>
+  </div>`).join('') : '<div class="empty-state" style="padding:24px"><i class="fas fa-search"></i><p>No matching records</p></div>';
+        }
+
+        // ========================================================
+        //  ADMIN — DOCTORS
+        // ========================================================
+        function renderDocList() {
+            const rows = DB.doctors.map(d => `<tr>
+    <td><span style="font-weight:700;color:var(--primary)">#${d.id}</span></td>
+    <td><div style="font-weight:600">${esc(d.name)}</div><div style="font-size:.78rem;color:var(--gray-400)">${esc(d.email)}</div></td>
+    <td>${d.age}</td><td><span class="dept-pill">${esc(d.spec)}</span></td>
+    <td>${esc(getDept(d.deptId).name)}</td>
+    <td style="font-weight:700;color:var(--green)">$${d.fee.toFixed(2)}</td>
+    <td>${esc(d.phone)}</td>
+    <td><button class="btn btn-ghost btn-xs" onclick="openUpdateFeeModal(${d.id})"><i class="fas fa-dollar-sign"></i> Fee</button></td>
+  </tr>`);
+            setContent(`
+    <div class="page-header">
+      <div><h2>All Doctors</h2><p>${DB.doctors.length} doctors on staff</p></div>
+      <button class="btn btn-primary" onclick="navTo('doc-add')"><i class="fas fa-plus"></i> Add Doctor</button>
+    </div>
+    ${makeTable(['ID', 'Doctor', 'Age', 'Specialty', 'Dept', 'Fee', 'Phone', 'Action'], rows, 'No doctors registered')}
+  `);
+            gsap.fromTo('tr', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .3, stagger: .04, ease: 'power2.out', delay: .1 });
+        }
+
+        function renderDocAdd() {
+            setContent(`
+    <div class="page-header"><div><h2>Add New Doctor</h2><p>Register a new doctor to the system</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" id="f-dname" placeholder="Dr. John Smith"></div>
+        <div class="form-group"><label>Age</label><input type="number" id="f-dage" placeholder="35" min="18" max="80"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label><input type="text" id="f-dphone" placeholder="555-0000"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="f-demail" placeholder="doctor@hospital.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Specialization</label><input type="text" id="f-dspec" placeholder="Cardiologist"></div>
+        <div class="form-group"><label>Department</label>
+          <select id="f-ddept">
+            <option value="">Select department</option>
+            ${DB.departments.map(d => `<option value="${d.id}">${d.name}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Consultation Fee ($)</label><input type="number" id="f-dfee" placeholder="150.00" min="0"></div>
+        <div></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button class="btn btn-primary" onclick="submitAddDoctor()"><i class="fas fa-user-plus"></i> Register Doctor</button>
+        <button class="btn btn-ghost" onclick="navTo('doc-list')">Cancel</button>
+      </div>
+    </div></div>
+  `);
+        }
+
+        function submitAddDoctor() {
+            const name = document.getElementById('f-dname').value.trim();
+            const age = parseInt(document.getElementById('f-dage').value);
+            const phone = document.getElementById('f-dphone').value.trim();
+            const email = document.getElementById('f-demail').value.trim();
+            const spec = document.getElementById('f-dspec').value.trim();
+            const deptId = parseInt(document.getElementById('f-ddept').value);
+            const fee = parseFloat(document.getElementById('f-dfee').value) || 0;
+            if (!name) { toast('Name is required', 'error'); return; }
+            if (!age || age < 18) { toast('Valid age required', 'error'); return; }
+            if (!spec) { toast('Specialization required', 'error'); return; }
+            if (!deptId) { toast('Department required', 'error'); return; }
+            if (!DB.departments.find(d => d.id === deptId)) { toast('Department not found', 'error'); return; }
+            DB.doctors.push({ id: DB.counters.doc++, name, age, phone, email, spec, deptId, fee });
+            dbSave(); toast(`Dr. "${name}" registered successfully`, 'success'); navTo('doc-list');
+        }
+
+        function renderDocSearch() {
+            setContent(`
+    <div class="page-header"><div><h2>Search Doctors by Specialty</h2><p>Find doctors by their specialty</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div style="display:flex;gap:12px;margin-bottom:20px;">
+        <div class="search-bar" style="flex:1;"><i class="fas fa-stethoscope"></i><input type="text" id="doc-kw" placeholder="Search by specialty..." oninput="doDocSearch()"></div>
+      </div>
+      <div id="doc-search-results"></div>
+    </div></div>
+  `);
+        }
+
+        function doDocSearch() {
+            const kw = document.getElementById('doc-kw').value.toLowerCase();
+            const res = DB.doctors.filter(d => d.spec.toLowerCase().includes(kw) || d.name.toLowerCase().includes(kw));
+            const rows = res.map(d => `<tr>
+    <td><span style="font-weight:700;color:var(--primary)">#${d.id}</span></td>
+    <td style="font-weight:600">${esc(d.name)}</td>
+    <td><span class="dept-pill">${esc(d.spec)}</span></td>
+    <td>${esc(getDept(d.deptId).name)}</td>
+    <td style="color:var(--green);font-weight:700">$${d.fee.toFixed(2)}</td>
+    <td><button class="btn btn-ghost btn-xs" onclick="openUpdateFeeModal(${d.id})"><i class="fas fa-dollar-sign"></i> Fee</button></td>
+  </tr>`);
+            document.getElementById('doc-search-results').innerHTML = makeTable(['ID', 'Name', 'Specialty', 'Dept', 'Fee', 'Action'], rows);
+        }
+
+        function openUpdateFeeModal(id) {
+            const d = DB.doctors.find(doc => doc.id === id);
+            openModal('Update Doctor Fee', `
+    <div class="form-group"><label>Doctor</label><input type="text" value="${esc(d.name)}" disabled style="background:var(--gray-100)"></div>
+    <div class="form-group"><label>Current Fee</label><input type="text" value="$${d.fee.toFixed(2)}" disabled style="background:var(--gray-100)"></div>
+    <div class="form-group"><label>New Fee ($)</label><input type="number" id="m-fee" value="${d.fee}" min="0" placeholder="New fee"></div>
+  `, '', false);
+            document.getElementById('modal-footer').innerHTML = `
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="submitUpdateFee(${id})"><i class="fas fa-save"></i> Update Fee</button>`;
+        }
+        function submitUpdateFee(id) {
+            const fee = parseFloat(document.getElementById('m-fee').value);
+            if (isNaN(fee) || fee < 0) { toast('Valid fee required', 'error'); return; }
+            const d = DB.doctors.find(doc => doc.id === id);
+            d.fee = fee; dbSave(); closeModal(); toast(`Fee updated to $${fee.toFixed(2)}`, 'success');
+            if (currentSection === 'doc-list' || currentSection === 'doc-search') navTo(currentSection);
+        }
+
+        // ========================================================
+        //  ADMIN — APPOINTMENTS
+        // ========================================================
+        function renderApptList() {
+            const filter = document.getElementById && document.getElementById('appt-filter') ? document.getElementById('appt-filter').value : 'all';
+            const all = DB.appointments;
+            const rows = all.map(a => `<tr>
+    <td><span style="font-weight:700;color:var(--primary)">#${a.id}</span></td>
+    <td style="font-weight:600">${esc(getPat(a.patientId).name)}</td>
+    <td>${esc(getDoc(a.doctorId).name)}</td>
+    <td>${fmtDt(a)}</td>
+    <td>${badgeAppt(a.status)}</td>
+    <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.83rem">${esc(a.reason)}</td>
+    <td>
+      <div style="display:flex;gap:5px;">
+        ${a.status === 'Scheduled' ? `<button class="btn btn-success btn-xs" onclick="completeAppt(${a.id})"><i class="fas fa-check"></i></button>
+        <button class="btn btn-danger btn-xs" onclick="cancelAppt(${a.id})"><i class="fas fa-times"></i></button>` : ''}
+      </div>
+    </td>
+  </tr>`);
+            setContent(`
+    <div class="page-header">
+      <div><h2>All Appointments</h2><p>${all.length} total appointments</p></div>
+      <button class="btn btn-primary" onclick="navTo('appt-schedule')"><i class="fas fa-plus"></i> Schedule</button>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:16px;">
+      <div class="search-bar" style="flex:1;"><i class="fas fa-search"></i><input type="text" placeholder="Filter by patient or doctor..." oninput="filterAppts(this.value)"></div>
+    </div>
+    <div id="appt-table-wrap">${makeTable(['ID', 'Patient', 'Doctor', 'Date/Time', 'Status', 'Reason', 'Actions'], rows, 'No appointments')}</div>
+  `);
+            gsap.fromTo('tr', { opacity: 0 }, { opacity: 1, duration: .3, stagger: .04, delay: .1 });
+        }
+
+        function filterAppts(kw) {
+            kw = kw.toLowerCase();
+            const res = DB.appointments.filter(a => getPat(a.patientId).name.toLowerCase().includes(kw) || getDoc(a.doctorId).name.toLowerCase().includes(kw));
+            const rows = res.map(a => `<tr>
+    <td>#${a.id}</td><td>${esc(getPat(a.patientId).name)}</td><td>${esc(getDoc(a.doctorId).name)}</td>
+    <td>${fmtDt(a)}</td><td>${badgeAppt(a.status)}</td><td style="font-size:.83rem">${esc(a.reason)}</td>
+    <td><div style="display:flex;gap:5px;">${a.status === 'Scheduled' ? `<button class="btn btn-success btn-xs" onclick="completeAppt(${a.id})"><i class="fas fa-check"></i></button><button class="btn btn-danger btn-xs" onclick="cancelAppt(${a.id})"><i class="fas fa-times"></i></button>` : ''}</div></td>
+  </tr>`);
+            document.getElementById('appt-table-wrap').innerHTML = makeTable(['ID', 'Patient', 'Doctor', 'Date/Time', 'Status', 'Reason', 'Actions'], rows);
+        }
+
+        function cancelAppt(id) {
+            const a = DB.appointments.find(ap => ap.id === id);
+            if (!a) { toast('Appointment not found', 'error'); return; }
+            a.status = 'Cancelled'; dbSave(); toast('Appointment cancelled', 'warn'); renderApptList();
+        }
+        function completeAppt(id) {
+            const a = DB.appointments.find(ap => ap.id === id);
+            if (!a) { toast('Appointment not found', 'error'); return; }
+            a.status = 'Completed'; dbSave(); toast('Appointment marked completed', 'success'); renderApptList();
+        }
+
+        function renderApptSchedule() {
+            setContent(`
+    <div class="page-header"><div><h2>Schedule Appointment</h2><p>Book a new appointment</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div class="form-row">
+        <div class="form-group"><label>Patient</label>
+          <select id="f-appt-pat">
+            <option value="">Select patient</option>
+            ${DB.patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group"><label>Doctor</label>
+          <select id="f-appt-doc">
+            <option value="">Select doctor</option>
+            ${DB.doctors.map(d => `<option value="${d.id}">Dr. ${d.name} (${d.spec})</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Date</label><input type="date" id="f-appt-date" min="${new Date().toISOString().split('T')[0]}"></div>
+        <div class="form-group"><label>Hour (0-23)</label><input type="number" id="f-appt-hour" placeholder="9" min="0" max="23"></div>
+        <div class="form-group"><label>Minute (0-59)</label><input type="number" id="f-appt-min" placeholder="0" min="0" max="59"></div>
+      </div>
+      <div class="form-group"><label>Reason for Visit</label><input type="text" id="f-appt-reason" placeholder="Reason for appointment"></div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button class="btn btn-primary" onclick="submitSchedule()"><i class="fas fa-calendar-plus"></i> Schedule</button>
+        <button class="btn btn-ghost" onclick="navTo('appt-list')">Cancel</button>
+      </div>
+    </div></div>
+  `);
+        }
+
+        function submitSchedule() {
+            const patId = parseInt(document.getElementById('f-appt-pat').value);
+            const docId = parseInt(document.getElementById('f-appt-doc').value);
+            const dateStr = document.getElementById('f-appt-date').value;
+            const hour = parseInt(document.getElementById('f-appt-hour').value) || 0;
+            const minute = parseInt(document.getElementById('f-appt-min').value) || 0;
+            const reason = document.getElementById('f-appt-reason').value.trim();
+            if (!patId) { toast('Select a patient', 'error'); return; }
+            if (!docId) { toast('Select a doctor', 'error'); return; }
+            if (!dateStr) { toast('Date is required', 'error'); return; }
+            if (!reason) { toast('Reason is required', 'error'); return; }
+            const [year, month, day] = dateStr.split('-').map(Number);
+            const dt = { day, month, year, hour, minute };
+            // Conflict check
+            const docConflict = DB.appointments.find(a => a.doctorId === docId && a.status !== 'Cancelled' && dtOverlap(a, dt));
+            if (docConflict) { toast('Doctor has a conflicting appointment within 30 mins', 'error'); return; }
+            const patConflict = DB.appointments.find(a => a.patientId === patId && a.status !== 'Cancelled' && dtOverlap(a, dt));
+            if (patConflict) { toast('Patient has a conflicting appointment within 30 mins', 'error'); return; }
+            DB.appointments.push({ id: DB.counters.appt++, patientId: patId, doctorId: docId, ...dt, status: 'Scheduled', reason });
+            dbSave(); toast('Appointment scheduled!', 'success'); navTo('appt-list');
+        }
+
+        // ========================================================
+        //  ADMIN — MEDICAL RECORDS
+        // ========================================================
+        function renderRecList() {
+            const rows = DB.records.map(r => `<tr>
+    <td><span style="font-weight:700;color:var(--primary)">#${r.id}</span></td>
+    <td style="font-weight:600">${esc(getPat(r.patientId).name)}</td>
+    <td>${esc(getDoc(r.doctorId).name)}</td>
+    <td>${fmtDt(r)}</td>
+    <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.diagnosis)}</td>
+    <td style="font-size:.82rem;color:var(--gray-500)">${esc(r.prescription)}</td>
+  </tr>`);
+            setContent(`
+    <div class="page-header">
+      <div><h2>Medical Records</h2><p>${DB.records.length} total records</p></div>
+      <button class="btn btn-primary" onclick="navTo('rec-add')"><i class="fas fa-plus"></i> Add Record</button>
+    </div>
+    ${makeTable(['ID', 'Patient', 'Doctor', 'Date', 'Diagnosis', 'Prescription'], rows, 'No records')}
+  `);
+            gsap.fromTo('tr', { opacity: 0 }, { opacity: 1, duration: .3, stagger: .04, delay: .1 });
+        }
+
+        function renderRecAdd() {
+            setContent(`
+    <div class="page-header"><div><h2>Add Medical Record</h2><p>Record a patient's visit details</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div class="form-row">
+        <div class="form-group"><label>Patient</label>
+          <select id="f-rec-pat">
+            <option value="">Select patient</option>
+            ${DB.patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group"><label>Doctor</label>
+          <select id="f-rec-doc">
+            <option value="">Select doctor</option>
+            ${DB.doctors.map(d => `<option value="${d.id}">Dr. ${d.name}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Date</label><input type="date" id="f-rec-date" value="${new Date().toISOString().split('T')[0]}"></div>
+        <div class="form-group"><label>Hour</label><input type="number" id="f-rec-hour" placeholder="9" min="0" max="23"></div>
+        <div class="form-group"><label>Minute</label><input type="number" id="f-rec-min" placeholder="0" min="0" max="59"></div>
+      </div>
+      <div class="form-group"><label>Diagnosis</label><input type="text" id="f-rec-diag" placeholder="Primary diagnosis"></div>
+      <div class="form-group"><label>Prescription</label><input type="text" id="f-rec-rx" placeholder="Medication and dosage"></div>
+      <div class="form-group"><label>Clinical Notes</label><textarea id="f-rec-notes" placeholder="Additional notes..."></textarea></div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button class="btn btn-primary" onclick="submitAddRecord()"><i class="fas fa-save"></i> Save Record</button>
+        <button class="btn btn-ghost" onclick="navTo('rec-list')">Cancel</button>
+      </div>
+    </div></div>
+  `);
+        }
+
+        function submitAddRecord(patIdOverride, docIdOverride) {
+            const patId = patIdOverride || parseInt(document.getElementById('f-rec-pat').value);
+            const docId = docIdOverride || parseInt(document.getElementById('f-rec-doc').value);
+            const dateStr = document.getElementById('f-rec-date').value;
+            const hour = parseInt(document.getElementById('f-rec-hour').value) || 0;
+            const minute = parseInt(document.getElementById('f-rec-min').value) || 0;
+            const diag = document.getElementById('f-rec-diag').value.trim();
+            const rx = document.getElementById('f-rec-rx').value.trim();
+            const notes = document.getElementById('f-rec-notes').value.trim();
+            if (!patId) { toast('Select a patient', 'error'); return; }
+            if (!docId) { toast('Select a doctor', 'error'); return; }
+            if (!dateStr) { toast('Date required', 'error'); return; }
+            if (!diag) { toast('Diagnosis required', 'error'); return; }
+            if (!DB.patients.find(p => p.id === patId)) { toast('Patient not found', 'error'); return; }
+            if (!DB.doctors.find(d => d.id === docId)) { toast('Doctor not found', 'error'); return; }
+            const [year, month, day] = dateStr.split('-').map(Number);
+            DB.records.push({ id: DB.counters.rec++, patientId: patId, doctorId: docId, day, month, year, hour, minute, diagnosis: diag, prescription: rx, notes });
+            dbSave(); toast('Medical record saved', 'success'); navTo('rec-list');
+        }
+
+        // ========================================================
+        //  ADMIN — DEPARTMENTS
+        // ========================================================
+        function renderDeptList() {
+            const rows = DB.departments.map(d => `<tr>
+    <td><span style="font-weight:700;color:var(--primary)">#${d.id}</span></td>
+    <td style="font-weight:600">${esc(d.name)}</td>
+    <td>${esc(d.location)}</td>
+    <td>${DB.doctors.filter(doc => doc.deptId === d.id).length} doctors</td>
+  </tr>`);
+            setContent(`
+    <div class="page-header">
+      <div><h2>Departments</h2><p>${DB.departments.length} departments</p></div>
+      <button class="btn btn-primary" onclick="navTo('dept-add')"><i class="fas fa-plus"></i> Add Department</button>
+    </div>
+    ${makeTable(['ID', 'Name', 'Location', 'Staff'], rows, 'No departments')}
+  `);
+            gsap.fromTo('tr', { opacity: 0 }, { opacity: 1, duration: .3, stagger: .06, delay: .1 });
+        }
+
+        function renderDeptAdd() {
+            setContent(`
+    <div class="page-header"><div><h2>Add Department</h2><p>Create a new hospital department</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div class="form-group"><label>Department Name</label><input type="text" id="f-deptname" placeholder="e.g. Radiology"></div>
+      <div class="form-group"><label>Location</label><input type="text" id="f-deptloc" placeholder="e.g. Block D, Floor 2"></div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button class="btn btn-primary" onclick="submitAddDept()"><i class="fas fa-plus"></i> Add Department</button>
+        <button class="btn btn-ghost" onclick="navTo('dept-list')">Cancel</button>
+      </div>
+    </div></div>
+  `);
+        }
+
+        function submitAddDept() {
+            const name = document.getElementById('f-deptname').value.trim();
+            const loc = document.getElementById('f-deptloc').value.trim();
+            if (!name) { toast('Name required', 'error'); return; }
+            DB.departments.push({ id: DB.counters.dept++, name, location: loc });
+            dbSave(); toast(`Department "${name}" added`, 'success'); navTo('dept-list');
+        }
+
+        // ========================================================
+        //  ADMIN — REPORTS
+        // ========================================================
+        function renderReport() {
+            const sched = DB.appointments.filter(a => a.status === 'Scheduled').length;
+            const comp = DB.appointments.filter(a => a.status === 'Completed').length;
+            const canc = DB.appointments.filter(a => a.status === 'Cancelled').length;
+            setContent(`
+    <div class="page-header">
+      <div><h2>Statistics & Reports</h2><p>Hospital performance overview</p></div>
+      <button class="btn btn-accent" onclick="exportReport()"><i class="fas fa-download"></i> Export Report</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="sc-icon sc-blue"><i class="fas fa-building-columns"></i></div><div class="sc-num">${DB.departments.length}</div><div class="sc-label">Departments</div></div>
+      <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-user-doctor"></i></div><div class="sc-num">${DB.doctors.length}</div><div class="sc-label">Doctors</div></div>
+      <div class="stat-card"><div class="sc-icon sc-blue"><i class="fas fa-users"></i></div><div class="sc-num">${DB.patients.length}</div><div class="sc-label">Patients</div></div>
+      <div class="stat-card"><div class="sc-icon sc-yellow"><i class="fas fa-calendar"></i></div><div class="sc-num">${DB.appointments.length}</div><div class="sc-label">Total Appointments</div></div>
+      <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-check"></i></div><div class="sc-num">${comp}</div><div class="sc-label">Completed</div></div>
+      <div class="stat-card"><div class="sc-icon sc-red"><i class="fas fa-times"></i></div><div class="sc-num">${canc}</div><div class="sc-label">Cancelled</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px;">
+      <div class="panel">
+        <div class="panel-header"><h3>Department Breakdown</h3></div>
+        <div class="panel-body" style="padding:0;">
+          ${DB.departments.map(d => {
+                const docCount = DB.doctors.filter(doc => doc.deptId === d.id).length;
+                const pct = DB.doctors.length ? Math.round(docCount / DB.doctors.length * 100) : 0;
+                return `<div style="padding:14px 20px;border-bottom:1px solid var(--gray-100);">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-weight:600;font-size:.88rem">${esc(d.name)}</span>
+                <span style="font-size:.82rem;color:var(--gray-500)">${docCount} doctors</span>
+              </div>
+              <div style="background:var(--gray-100);border-radius:4px;height:6px;">
+                <div style="background:var(--primary);height:6px;border-radius:4px;width:${pct}%;transition:.6s"></div>
+              </div>
+            </div>`;
+            }).join('')}
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h3>Appointment Status</h3></div>
+        <div class="panel-body">
+          ${[['Scheduled', sched, 'var(--primary)', 'fa-clock'], ['Completed', comp, 'var(--green)', 'fa-check-circle'], ['Cancelled', canc, 'var(--red)', 'fa-times-circle']].map(([label, count, color, icon]) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <i class="fas ${icon}" style="color:${color};font-size:1.1rem;width:20px"></i>
+                <span style="font-weight:600;font-size:.9rem">${label}</span>
+              </div>
+              <span style="font-family:'Poppins',sans-serif;font-size:1.4rem;font-weight:800;color:${color}">${count}</span>
+            </div>
+          `).join('')}
+          <hr class="divider">
+          <div style="text-align:center;font-size:.82rem;color:var(--gray-400)">Medical Records on file: <strong style="color:var(--gray-700)">${DB.records.length}</strong></div>
+        </div>
+      </div>
+    </div>
+  `);
+            gsap.fromTo('.stat-card', { scale: .9, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, stagger: .06, ease: 'back.out(1.4)' });
+        }
+
+        function exportReport() {
+            const n = new Date();
+            let txt = `CITY GENERAL HOSPITAL — FULL REPORT\nGenerated: ${n.toLocaleString()}\n\n`;
+            txt += `STATISTICS\n${'='.repeat(40)}\n`;
+            txt += `Departments   : ${DB.departments.length}\nDoctors       : ${DB.doctors.length}\nPatients      : ${DB.patients.length}\nAppointments  : ${DB.appointments.length}\nMedical Records: ${DB.records.length}\n\n`;
+            txt += `DEPARTMENTS\n${'='.repeat(40)}\n`;
+            DB.departments.forEach(d => { txt += `  #${d.id} ${d.name} @ ${d.location}\n`; });
+            txt += `\nDOCTORS\n${'='.repeat(40)}\n`;
+            DB.doctors.forEach(d => { txt += `  ID:${d.id} | ${d.name} | ${d.spec} | $${d.fee}\n`; });
+            txt += `\nPATIENTS\n${'='.repeat(40)}\n`;
+            DB.patients.forEach(p => { txt += `  ID:${p.id} | ${p.name} | Age:${p.age} | ${p.blood} | ${p.address}\n`; });
+            txt += `\nAPPOINTMENTS\n${'='.repeat(40)}\n`;
+            DB.appointments.forEach(a => { txt += `  #${a.id} | ${getPat(a.patientId).name} -> Dr.${getDoc(a.doctorId).name} | ${fmtDt(a)} | ${a.status} | ${a.reason}\n`; });
+            txt += `\nMEDICAL RECORDS\n${'='.repeat(40)}\n`;
+            DB.records.forEach(r => { txt += `  Rec#${r.id} | ${getPat(r.patientId).name} | Dr.${getDoc(r.doctorId).name} | ${fmtDt(r)}\n  Dx: ${r.diagnosis}\n  Rx: ${r.prescription}\n\n`; });
+            const blob = new Blob([txt], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob); a.download = 'hospital_report.txt'; a.click();
+            toast('Report exported', 'success');
+        }
+
+        // ========================================================
+        //  DOCTOR PORTAL
+        // ========================================================
+        function renderDocDash() {
+            if (!currentUser) return;
+            const myAppts = DB.appointments.filter(a => a.doctorId === currentUser.id);
+            const today = new Date();
+            const todayAppts = myAppts.filter(a => a.status === 'Scheduled' && a.year === today.getFullYear() && a.month === today.getMonth() + 1 && a.day === today.getDate());
+            const nextAppt = myAppts.find(a => a.status === 'Scheduled');
+            const me = DB.doctors.find(d => d.id === currentUser.id) || {};
+            setContent(`
+    <div class="page-header"><div><h2>Good Day, Dr. ${esc(me.name || currentUser.name)}</h2><p>${me.spec || ''} — ${getDept(me.deptId || 0).name}</p></div></div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="sc-icon sc-blue"><i class="fas fa-calendar"></i></div><div class="sc-num">${myAppts.length}</div><div class="sc-label">Total Appointments</div></div>
+      <div class="stat-card"><div class="sc-icon sc-yellow"><i class="fas fa-clock"></i></div><div class="sc-num">${myAppts.filter(a => a.status === 'Scheduled').length}</div><div class="sc-label">Scheduled</div></div>
+      <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-check"></i></div><div class="sc-num">${myAppts.filter(a => a.status === 'Completed').length}</div><div class="sc-label">Completed</div></div>
+      <div class="stat-card"><div class="sc-icon sc-orange"><i class="fas fa-dollar-sign"></i></div><div class="sc-num">$${(me.fee || 0).toFixed(0)}</div><div class="sc-label">Fee Per Visit</div></div>
+    </div>
+    ${nextAppt ? `
+    <div class="panel" style="margin-top:8px;">
+      <div class="panel-header"><h3><i class="fas fa-user-clock" style="color:var(--accent)"></i> Next Patient</h3></div>
+      <div class="panel-body">
+        <div class="appt-card" style="border-color:var(--primary);">
+          <div class="appt-date-box"><div class="adb-day">${nextAppt.day}</div><div class="adb-mon">${MONTHS[nextAppt.month - 1]}</div></div>
+          <div class="appt-info">
+            <div class="ai-title">${esc(getPat(nextAppt.patientId).name)}</div>
+            <div class="ai-sub"><i class="fas fa-clock"></i> ${String(nextAppt.hour).padStart(2, '0')}:${String(nextAppt.minute).padStart(2, '0')} &nbsp;|&nbsp; <i class="fas fa-stethoscope"></i> ${esc(nextAppt.reason)}</div>
+          </div>
+          <button class="btn btn-primary" onclick="navTo('doc-consult')"><i class="fas fa-play"></i> Start</button>
+        </div>
+      </div>
+    </div>`: '<div class="panel" style="margin-top:8px;"><div class="panel-body"><div class="empty-state"><i class="fas fa-calendar-check"></i><h4>No Scheduled Appointments</h4><p>You have no upcoming appointments.</p></div></div></div>'}
+  `);
+            gsap.fromTo('.stat-card', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .07, ease: 'power2.out' });
+        }
+
+        function renderDocSchedule() {
+            const myAppts = DB.appointments.filter(a => a.doctorId === currentUser.id);
+            const rows = myAppts.map(a => `<tr>
+    <td>${fmtDt(a)}</td>
+    <td><div style="font-weight:600">${esc(getPat(a.patientId).name)}</div></td>
+    <td>${badgeAppt(a.status)}</td>
+    <td style="font-size:.82rem">${esc(a.reason)}</td>
+    <td>
+      <div style="display:flex;gap:5px;">
+        <button class="btn btn-ghost btn-xs" onclick="viewPatHistory(${a.patientId})"><i class="fas fa-folder-open"></i></button>
+        ${a.status === 'Scheduled' ? `<button class="btn btn-success btn-xs" onclick="docCompleteAppt(${a.id})"><i class="fas fa-check"></i></button><button class="btn btn-danger btn-xs" onclick="docCancelAppt(${a.id})"><i class="fas fa-times"></i></button>` : ''}
+      </div>
+    </td>
+  </tr>`);
+            setContent(`
+    <div class="page-header"><div><h2>My Schedule</h2><p>${myAppts.length} total appointments</p></div></div>
+    ${makeTable(['Date/Time', 'Patient', 'Status', 'Reason', 'Actions'], rows, 'No appointments in your schedule')}
+  `);
+            gsap.fromTo('tr', { opacity: 0 }, { opacity: 1, duration: .3, stagger: .04, delay: .1 });
+        }
+        function docCompleteAppt(id) { completeApptById(id); renderDocSchedule(); }
+        function docCancelAppt(id) { cancelApptById(id); renderDocSchedule(); }
+        function completeApptById(id) { const a = DB.appointments.find(x => x.id === id); if (a) { a.status = 'Completed'; dbSave(); toast('Appointment completed', 'success'); } }
+        function cancelApptById(id) { const a = DB.appointments.find(x => x.id === id); if (a) { a.status = 'Cancelled'; dbSave(); toast('Appointment cancelled', 'warn'); } }
+
+        function renderDocConsult() {
+            const nextAppt = DB.appointments.find(a => a.doctorId === currentUser.id && a.status === 'Scheduled');
+            if (!nextAppt) {
+                setContent(`<div class="page-header"><div><h2>Start Consultation</h2></div></div>
+      <div class="panel"><div class="panel-body"><div class="empty-state"><i class="fas fa-calendar-xmark"></i><h4>No Scheduled Appointments</h4><p>You have no patients waiting.</p></div></div></div>`);
+                return;
+            }
+            const pat = DB.patients.find(p => p.id === nextAppt.patientId) || { name: 'Unknown', age: 0, blood: '?' };
+            const me = DB.doctors.find(d => d.id === currentUser.id) || {};
+            setContent(`
+    <div class="page-header">
+      <div><h2>Consultation</h2><p>Patient: <strong>${esc(pat.name)}</strong> — Reason: ${esc(nextAppt.reason)}</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start;">
+      <div>
+        <div class="panel"><div class="panel-body">
+          <div class="patient-header-card" style="border-radius:var(--rsm);">
+            <div class="phc-avatar" style="width:50px;height:50px;font-size:1.2rem"><i class="fas fa-user"></i></div>
+            <div class="phc-info">
+              <h3 style="font-size:1rem">${esc(pat.name)}</h3>
+              <p style="font-size:.78rem">Age: ${pat.age} | Blood: ${esc(pat.blood)}</p>
+            </div>
+          </div>
+          <h4 style="margin:14px 0 8px;font-size:.85rem">Recent Records</h4>
+          ${DB.records.filter(r => r.patientId === pat.id).slice(-3).map(r => `
+            <div class="record-card" style="margin-bottom:8px;">
+              <div class="rc-head"><span style="font-size:.78rem;font-weight:700">Rec #${r.id}</span><span style="font-size:.72rem;color:var(--gray-400)">${fmtDate(r)}</span></div>
+              <div style="font-size:.8rem;color:var(--gray-600)">${esc(r.diagnosis)}</div>
+            </div>
+          `).join('') || '<p style="font-size:.82rem;color:var(--gray-400)">No prior records</p>'}
+        </div></div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="panel-header"><h3><i class="fas fa-comment-medical" style="color:var(--primary)"></i> AI-Assisted Consultation Chat</h3></div>
+          <div class="panel-body">
+            <div class="chat-wrap" style="height:360px;">
+              <div class="chat-messages" id="doc-chat-msgs">
+                <div style="text-align:center;padding:20px;">
+                  <div class="chat-bubble cb-ai">
+                    <div class="cb-label"><i class="fas fa-robot"></i> AI Patient Simulation</div>
+                    <div>Good morning, Doctor. I was told to come in. I've been having ${esc(nextAppt.reason.toLowerCase())} and I'm worried about it.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-input">
+                <input type="text" id="doc-chat-input" placeholder="Type your medical question or diagnosis..." onkeydown="if(event.key==='Enter')sendDocChat(${pat.id}, ${nextAppt.id})">
+                <button class="chat-send" onclick="sendDocChat(${pat.id}, ${nextAppt.id})"><i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:12px;">
+              <button class="btn btn-success" onclick="dischargePatient(${pat.id},${nextAppt.id})"><i class="fas fa-check-circle"></i> Discharge & Save Record</button>
+              <button class="btn btn-ghost" onclick="navTo('doc-dashboard')">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+        }
+
+        let docChatLog = [];
+        function sendDocChat(patId, apptId) {
+            const input = document.getElementById('doc-chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+            const msgs = document.getElementById('doc-chat-msgs');
+            msgs.innerHTML += `<div style="display:flex;justify-content:flex-end"><div class="chat-bubble cb-user"><div class="cb-label"><i class="fas fa-user-doctor"></i> You (Doctor)</div>${esc(msg)}</div></div>`;
+            docChatLog.push({ role: 'doctor', msg });
+            // Simulate patient response
+            const patReply = simulatePatientReply(msg, patId);
+            setTimeout(() => {
+                msgs.innerHTML += `<div><div class="chat-bubble cb-ai"><div class="cb-label"><i class="fas fa-user"></i> Patient</div>${esc(patReply)}</div></div>`;
+                docChatLog.push({ role: 'patient', msg: patReply });
+                msgs.scrollTop = msgs.scrollHeight;
+            }, 800);
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        function dischargePatient(patId, apptId) {
+            // Auto-extract from chat or prompt
+            openModal('Save Medical Record', `
+    <p class="text-muted" style="margin-bottom:16px">Based on the consultation, fill in the medical record:</p>
+    <div class="form-group"><label>Diagnosis</label><input type="text" id="dc-diag" placeholder="Primary diagnosis from consultation"></div>
+    <div class="form-group"><label>Prescription</label><input type="text" id="dc-rx" placeholder="Medication prescribed"></div>
+    <div class="form-group"><label>Notes</label><textarea id="dc-notes" placeholder="Clinical notes...">${docChatLog.map(l => `${l.role === 'doctor' ? 'Dr' : 'Patient'}: ${l.msg}`).join('\n')}</textarea></div>
+  `, '', false);
+            document.getElementById('modal-footer').innerHTML = `
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-success" onclick="finalizeDischarge(${patId},${apptId})"><i class="fas fa-save"></i> Save & Discharge</button>`;
+        }
+        function finalizeDischarge(patId, apptId) {
+            const diag = document.getElementById('dc-diag').value.trim() || 'General Consultation';
+            const rx = document.getElementById('dc-rx').value.trim() || 'Follow-up recommended';
+            const notes = document.getElementById('dc-notes').value.trim();
+            const n = nowDt();
+            DB.records.push({ id: DB.counters.rec++, patientId: patId, doctorId: currentUser.id, ...n, diagnosis: diag, prescription: rx, notes });
+            const a = DB.appointments.find(x => x.id === apptId);
+            if (a) a.status = 'Completed';
+            dbSave(); docChatLog = [];
+            closeModal(); toast('Patient discharged, record saved!', 'success'); navTo('doc-dashboard');
+        }
+
+        function renderDocAI() {
+            setContent(`
+    <div class="page-header"><div><h2>AI Diagnosis Tool</h2><p>Describe symptoms for AI-assisted diagnosis suggestions</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div class="form-group"><label>Patient Symptoms</label><textarea id="ai-symptoms" placeholder="Describe the patient's symptoms in detail..." style="min-height:120px;"></textarea></div>
+      <button class="btn btn-primary" onclick="runAIDiagnosis()"><i class="fas fa-robot"></i> Get AI Suggestion</button>
+      <div id="ai-diag-result" style="margin-top:20px;"></div>
+    </div></div>
+  `);
+        }
+
+        function runAIDiagnosis() {
+            const symp = document.getElementById('ai-symptoms').value.trim();
+            if (!symp) { toast('Please describe symptoms', 'error'); return; }
+            document.getElementById('ai-diag-result').innerHTML = '<div style="text-align:center;padding:30px;"><div class="spinner"></div><p style="margin-top:12px;color:var(--gray-500)">Analyzing symptoms...</p></div>';
+            setTimeout(() => {
+                const { diag, rx } = generateAIDiagnosis(symp);
+                const me = DB.doctors.find(d => d.id === currentUser.id) || { name: 'Doctor' };
+                document.getElementById('ai-diag-result').innerHTML = `
+      <div class="ai-result">
+        <h4><i class="fas fa-robot"></i> AI Suggestion for Dr. ${esc(me.name)}</h4>
+        <div class="diag-box"><h4><i class="fas fa-stethoscope" style="color:var(--primary)"></i> Suggested Diagnosis</h4><p>${esc(diag)}</p></div>
+        <div class="diag-box"><h4><i class="fas fa-pills" style="color:var(--accent)"></i> Suggested Prescription</h4><p>${esc(rx)}</p></div>
+        <p style="font-size:.78rem;color:var(--gray-400);margin-top:12px"><i class="fas fa-triangle-exclamation"></i> AI suggestions are advisory only. Always apply clinical judgment.</p>
+      </div>`;
+                gsap.fromTo('.ai-result', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'power2.out' });
+            }, 1200);
+        }
+
+        function renderDocPatients() {
+            setContent(`
+    <div class="page-header"><div><h2>Patient Files</h2><p>Review patient records</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div class="search-bar" style="margin-bottom:20px;"><i class="fas fa-search"></i><input type="text" placeholder="Search patient..." oninput="filterDocPatients(this.value)"></div>
+      <div id="doc-pat-results">
+        ${DB.patients.map(p => `
+          <div class="appt-card" style="cursor:pointer" onclick="viewPatHistory(${p.id})">
+            <div style="width:44px;height:44px;border-radius:50%;background:var(--primary-pale);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem"><i class="fas fa-user"></i></div>
+            <div class="appt-info">
+              <div class="ai-title">${esc(p.name)}</div>
+              <div class="ai-sub">Age ${p.age} | ${esc(p.blood)} | ${esc(p.address)}</div>
+            </div>
+            <span class="badge badge-blue">${DB.records.filter(r => r.patientId === p.id).length} records</span>
+            <i class="fas fa-chevron-right" style="color:var(--gray-400)"></i>
+          </div>
+        `).join('') || '<div class="empty-state"><i class="fas fa-users"></i><h4>No Patients</h4></div>'}
+      </div>
+    </div></div>
+  `);
+        }
+        function filterDocPatients(kw) {
+            kw = kw.toLowerCase();
+            const res = DB.patients.filter(p => p.name.toLowerCase().includes(kw));
+            document.getElementById('doc-pat-results').innerHTML = res.map(p => `
+    <div class="appt-card" onclick="viewPatHistory(${p.id})" style="cursor:pointer">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--primary-pale);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1rem"><i class="fas fa-user"></i></div>
+      <div class="appt-info"><div class="ai-title">${esc(p.name)}</div><div class="ai-sub">Age ${p.age} | ${esc(p.blood)}</div></div>
+      <span class="badge badge-blue">${DB.records.filter(r => r.patientId === p.id).length} records</span>
+    </div>
+  `).join('') || '<div class="empty-state"><i class="fas fa-search"></i><p>No patients found</p></div>';
+        }
+
+        function renderDocRecAdd() {
+            const me = DB.doctors.find(d => d.id === currentUser.id) || {};
+            setContent(`
+    <div class="page-header"><div><h2>Add Medical Record</h2><p>Record a patient's visit details manually</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div class="form-group"><label>Patient</label>
+        <select id="f-rec-pat">
+          <option value="">Select patient</option>
+          ${DB.patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group"><label>Doctor</label>
+        <input type="text" value="Dr. ${esc(me.name || currentUser.name)}" disabled style="background:var(--gray-100)">
+        <input type="hidden" id="f-rec-doc" value="${currentUser.id}">
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Date</label><input type="date" id="f-rec-date" value="${new Date().toISOString().split('T')[0]}"></div>
+        <div class="form-group"><label>Hour</label><input type="number" id="f-rec-hour" value="${new Date().getHours()}" min="0" max="23"></div>
+        <div class="form-group"><label>Minute</label><input type="number" id="f-rec-min" value="${new Date().getMinutes()}" min="0" max="59"></div>
+      </div>
+      <div class="form-group"><label>Diagnosis</label><input type="text" id="f-rec-diag" placeholder="Primary diagnosis"></div>
+      <div class="form-group"><label>Prescription</label><input type="text" id="f-rec-rx" placeholder="Medication and dosage"></div>
+      <div class="form-group"><label>Clinical Notes</label><textarea id="f-rec-notes" placeholder="Additional clinical notes..."></textarea></div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button class="btn btn-primary" onclick="submitDocRecord()"><i class="fas fa-save"></i> Save Record</button>
+        <button class="btn btn-ghost" onclick="navTo('doc-dashboard')">Cancel</button>
+      </div>
+    </div></div>
+  `);
+        }
+        function submitDocRecord() {
+            const patId = parseInt(document.getElementById('f-rec-pat').value);
+            const docId = currentUser.id;
+            const dateStr = document.getElementById('f-rec-date').value;
+            const hour = parseInt(document.getElementById('f-rec-hour').value) || 0;
+            const minute = parseInt(document.getElementById('f-rec-min').value) || 0;
+            const diag = document.getElementById('f-rec-diag').value.trim();
+            const rx = document.getElementById('f-rec-rx').value.trim();
+            const notes = document.getElementById('f-rec-notes').value.trim();
+            if (!patId) { toast('Select a patient', 'error'); return; }
+            if (!dateStr) { toast('Date required', 'error'); return; }
+            if (!diag) { toast('Diagnosis required', 'error'); return; }
+            const [year, month, day] = dateStr.split('-').map(Number);
+            DB.records.push({ id: DB.counters.rec++, patientId: patId, doctorId: docId, day, month, year, hour, minute, diagnosis: diag, prescription: rx, notes });
+            dbSave(); toast('Record saved', 'success'); navTo('doc-dashboard');
+        }
+
+        function renderDocUpdateFee() {
+            const me = DB.doctors.find(d => d.id === currentUser.id) || { fee: 0 };
+            setContent(`
+    <div class="page-header"><div><h2>Update My Consultation Fee</h2></div></div>
+    <div class="panel"><div class="panel-body" style="max-width:400px;">
+      <div class="form-group"><label>Current Fee</label><input type="text" value="$${me.fee.toFixed(2)}" disabled style="background:var(--gray-100)"></div>
+      <div class="form-group"><label>New Fee ($)</label><input type="number" id="f-myfee" value="${me.fee}" min="0" placeholder="New fee amount"></div>
+      <button class="btn btn-primary" onclick="submitMyFee()"><i class="fas fa-save"></i> Update Fee</button>
+    </div></div>
+  `);
+        }
+        function submitMyFee() {
+            const fee = parseFloat(document.getElementById('f-myfee').value);
+            if (isNaN(fee) || fee < 0) { toast('Valid fee required', 'error'); return; }
+            const me = DB.doctors.find(d => d.id === currentUser.id);
+            if (me) { me.fee = fee; dbSave(); toast(`Fee updated to $${fee.toFixed(2)}`, 'success'); }
+        }
+
+        // ========================================================
+        //  PATIENT PORTAL
+        // ========================================================
+        function renderPatDash() {
+            const myAppts = DB.appointments.filter(a => a.patientId === currentUser.id);
+            const myRecs = DB.records.filter(r => r.patientId === currentUser.id);
+            const me = DB.patients.find(p => p.id === currentUser.id) || {};
+            setContent(`
+    <div class="page-header"><div><h2>Welcome, ${esc(me.name || currentUser.name)}</h2><p>Your personal health portal</p></div></div>
+    <div class="patient-header-card">
+      <div class="phc-avatar"><i class="fas fa-user"></i></div>
+      <div class="phc-info">
+        <h3>${esc(me.name)}</h3>
+        <p>${esc(me.email)} | ${esc(me.phone)}</p>
+        <div class="phc-tags">
+          <span class="phc-tag"><i class="fas fa-cake-candles"></i> Age ${me.age}</span>
+          <span class="phc-tag"><i class="fas fa-droplet"></i> ${esc(me.blood)}</span>
+          <span class="phc-tag"><i class="fas fa-location-dot"></i> ${esc(me.address)}</span>
+        </div>
+      </div>
+    </div>
+    <div class="stats-row" style="margin-top:20px;">
+      <div class="stat-card"><div class="sc-icon sc-blue"><i class="fas fa-calendar"></i></div><div class="sc-num">${myAppts.length}</div><div class="sc-label">Appointments</div></div>
+      <div class="stat-card"><div class="sc-icon sc-yellow"><i class="fas fa-clock"></i></div><div class="sc-num">${myAppts.filter(a => a.status === 'Scheduled').length}</div><div class="sc-label">Upcoming</div></div>
+      <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-file-medical"></i></div><div class="sc-num">${myRecs.length}</div><div class="sc-label">Medical Records</div></div>
+    </div>
+    ${myAppts.filter(a => a.status === 'Scheduled').length > 0 ? `
+    <div class="panel" style="margin-top:8px;">
+      <div class="panel-header"><h3><i class="fas fa-calendar-check" style="color:var(--primary)"></i> Upcoming Appointments</h3></div>
+      <div class="panel-body" style="padding:0;">
+        ${myAppts.filter(a => a.status === 'Scheduled').slice(0, 3).map(a => `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--gray-100);">
+            <div><div style="font-weight:600;font-size:.9rem">Dr. ${esc(getDoc(a.doctorId).name)}</div><div style="font-size:.8rem;color:var(--gray-400)"><i class="fas fa-calendar"></i> ${fmtDt(a)} — ${esc(a.reason)}</div></div>
+            <button class="btn btn-danger btn-xs" onclick="patCancelAppt(${a.id})"><i class="fas fa-times"></i></button>
+          </div>`).join('')}
+      </div>
+    </div>`: ''}
+  `);
+            gsap.fromTo('.stat-card', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .07, ease: 'power2.out' });
+        }
+
+        function renderPatAppts() {
+            const myAppts = DB.appointments.filter(a => a.patientId === currentUser.id);
+            const rows = myAppts.map(a => `<tr>
+    <td>${fmtDt(a)}</td>
+    <td>Dr. ${esc(getDoc(a.doctorId).name)}<div style="font-size:.78rem;color:var(--gray-400)">${esc(getDoc(a.doctorId).spec || '')}</div></td>
+    <td>${badgeAppt(a.status)}</td>
+    <td style="font-size:.82rem">${esc(a.reason)}</td>
+    <td>${a.status === 'Scheduled' ? `<button class="btn btn-danger btn-xs" onclick="patCancelAppt(${a.id})"><i class="fas fa-times"></i> Cancel</button>` : ''}</td>
+  </tr>`);
+            setContent(`
+    <div class="page-header">
+      <div><h2>My Appointments</h2><p>${myAppts.length} appointments</p></div>
+      <button class="btn btn-primary" onclick="navTo('pat-book')"><i class="fas fa-plus"></i> Book Appointment</button>
+    </div>
+    ${makeTable(['Date/Time', 'Doctor', 'Status', 'Reason', 'Action'], rows, 'No appointments found')}
+  `);
+            gsap.fromTo('tr', { opacity: 0 }, { opacity: 1, duration: .3, stagger: .04, delay: .1 });
+        }
+
+        function patCancelAppt(id) {
+            if (!confirm('Cancel this appointment?')) return;
+            const a = DB.appointments.find(x => x.id === id);
+            if (a) {
+                a.status = 'Cancelled'; dbSave(); toast('Appointment cancelled', 'warn');
+                if (currentSection === 'pat-appts') renderPatAppts(); else renderPatDash();
+            }
+        }
+
+        function renderPatBook() {
+            setContent(`
+    <div class="page-header"><div><h2>Book Appointment</h2><p>Schedule a visit with a doctor</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <div class="form-group"><label>Choose Doctor</label>
+        <select id="f-pb-doc" onchange="showDocInfo()">
+          <option value="">Select a doctor</option>
+          ${DB.doctors.map(d => `<option value="${d.id}">Dr. ${d.name} — ${d.spec} ($${d.fee})</option>`).join('')}
+        </select>
+      </div>
+      <div id="doc-info-box"></div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Date</label><input type="date" id="f-pb-date" min="${new Date().toISOString().split('T')[0]}"></div>
+        <div class="form-group"><label>Hour (0-23)</label><input type="number" id="f-pb-hour" placeholder="9" min="0" max="23"></div>
+        <div class="form-group"><label>Minute</label><input type="number" id="f-pb-min" placeholder="0" min="0" max="59"></div>
+      </div>
+      <div class="form-group"><label>Reason for Visit</label><input type="text" id="f-pb-reason" placeholder="Describe your concern"></div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button class="btn btn-primary" onclick="submitPatBook()"><i class="fas fa-calendar-plus"></i> Book Appointment</button>
+        <button class="btn btn-ghost" onclick="navTo('pat-appts')">Cancel</button>
+      </div>
+    </div></div>
+  `);
+        }
+        function showDocInfo() {
+            const id = parseInt(document.getElementById('f-pb-doc').value);
+            const d = DB.doctors.find(doc => doc.id === id);
+            const box = document.getElementById('doc-info-box');
+            if (!d) { box.innerHTML = ''; return; }
+            box.innerHTML = `<div class="ai-result" style="margin-bottom:16px">
+    <h4><i class="fas fa-user-doctor"></i> Dr. ${esc(d.name)}</h4>
+    <p><strong>Specialty:</strong> ${esc(d.spec)} &nbsp;|&nbsp; <strong>Dept:</strong> ${esc(getDept(d.deptId).name)} &nbsp;|&nbsp; <strong>Fee:</strong> $${d.fee.toFixed(2)}</p>
+  </div>`;
+        }
+        function submitPatBook() {
+            const docId = parseInt(document.getElementById('f-pb-doc').value);
+            const dateStr = document.getElementById('f-pb-date').value;
+            const hour = parseInt(document.getElementById('f-pb-hour').value) || 0;
+            const minute = parseInt(document.getElementById('f-pb-min').value) || 0;
+            const reason = document.getElementById('f-pb-reason').value.trim();
+            if (!docId) { toast('Select a doctor', 'error'); return; }
+            if (!dateStr) { toast('Date required', 'error'); return; }
+            if (!reason) { toast('Reason required', 'error'); return; }
+            const [year, month, day] = dateStr.split('-').map(Number);
+            const dt = { day, month, year, hour, minute };
+            const docConflict = DB.appointments.find(a => a.doctorId === docId && a.status !== 'Cancelled' && dtOverlap(a, dt));
+            if (docConflict) { toast('Doctor is unavailable at that time (within 30 mins of another appointment)', 'error'); return; }
+            const patConflict = DB.appointments.find(a => a.patientId === currentUser.id && a.status !== 'Cancelled' && dtOverlap(a, dt));
+            if (patConflict) { toast('You already have an appointment at that time', 'error'); return; }
+            DB.appointments.push({ id: DB.counters.appt++, patientId: currentUser.id, doctorId: docId, ...dt, status: 'Scheduled', reason });
+            dbSave(); toast('Appointment booked!', 'success'); navTo('pat-appts');
+        }
+
+        function renderPatRecords() {
+            const myRecs = DB.records.filter(r => r.patientId === currentUser.id);
+            setContent(`
+    <div class="page-header"><div><h2>My Medical Records</h2><p>${myRecs.length} records on file</p></div></div>
+    <div style="display:flex;gap:12px;margin-bottom:16px;">
+      <div class="search-bar" style="flex:1;"><i class="fas fa-search"></i><input type="text" placeholder="Search by diagnosis..." oninput="filterMyRecs(this.value)"></div>
+    </div>
+    <div id="my-recs-list">
+      ${myRecs.length ? myRecs.map(r => `
+        <div class="record-card">
+          <div class="rc-head">
+            <span class="rc-title"><i class="fas fa-file-medical" style="color:var(--primary)"></i> Record #${r.id} — Dr. ${esc(getDoc(r.doctorId).name)}</span>
+            <span class="rc-date">${fmtDt(r)}</span>
+          </div>
+          <div class="rc-body">
+            <div class="rc-field"><strong>Diagnosis:</strong>${esc(r.diagnosis)}</div>
+            <div class="rc-field"><strong>Prescription:</strong>${esc(r.prescription)}</div>
+            <div class="rc-field"><strong>Notes:</strong>${esc(r.notes || '—')}</div>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state"><i class="fas fa-file-medical-alt"></i><h4>No Medical Records</h4><p>Your medical records will appear here.</p></div>'}
+    </div>
+  `);
+            gsap.fromTo('.record-card', { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: .35, stagger: .07, ease: 'power2.out' });
+        }
+        function filterMyRecs(kw) {
+            kw = kw.toLowerCase();
+            const myRecs = DB.records.filter(r => r.patientId === currentUser.id && r.diagnosis.toLowerCase().includes(kw));
+            document.getElementById('my-recs-list').innerHTML = myRecs.map(r => `
+    <div class="record-card">
+      <div class="rc-head"><span class="rc-title">Record #${r.id} — Dr. ${esc(getDoc(r.doctorId).name)}</span><span class="rc-date">${fmtDt(r)}</span></div>
+      <div class="rc-body">
+        <div class="rc-field"><strong>Diagnosis:</strong>${esc(r.diagnosis)}</div>
+        <div class="rc-field"><strong>Prescription:</strong>${esc(r.prescription)}</div>
+      </div>
+    </div>
+  `).join('') || '<div class="empty-state"><i class="fas fa-search"></i><p>No matching records</p></div>';
+        }
+
+        function renderPatVisit() {
+            const me = DB.patients.find(p => p.id === currentUser.id) || {};
+            setContent(`
+    <div class="page-header"><div><h2>AI Hospital Visit</h2><p>Experience a virtual hospital visit — AI will guide you through reception and to a doctor</p></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+      <div>
+        <div class="panel">
+          <div class="panel-header" style="background:var(--primary);border-radius:14px 14px 0 0;">
+            <h3 style="color:#fff"><i class="fas fa-hospital"></i> City General Hospital</h3>
+          </div>
+          <div class="panel-body">
+            <div style="font-size:.9rem;color:var(--gray-600);line-height:1.7;margin-bottom:16px;">
+              <i class="fas fa-circle-info" style="color:var(--primary)"></i>
+              Describe your symptoms to Sarah at the reception desk. She will triage you to the right doctor. Then have an AI-assisted consultation.
+            </div>
+            <div id="triage-result" style="display:none;" class="ai-result">
+              <h4><i class="fas fa-route"></i> Triage Result</h4>
+              <div id="triage-text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="panel-header"><h3><i class="fas fa-comments" style="color:var(--primary)"></i> Reception — Sarah</h3></div>
+          <div class="panel-body">
+            <div class="chat-wrap" style="height:320px;">
+              <div class="chat-messages" id="visit-chat-msgs">
+                <div><div class="chat-bubble cb-ai">
+                  <div class="cb-label"><i class="fas fa-user-nurse"></i> Sarah (Receptionist)</div>
+                  Hello ${esc(me.name)}! Welcome to City General Hospital. What brings you in today?
+                </div></div>
+              </div>
+              <div class="chat-input">
+                <input type="text" id="visit-input" placeholder="Describe your symptoms..." onkeydown="if(event.key==='Enter')sendVisitMsg()">
+                <button class="chat-send" onclick="sendVisitMsg()"><i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="consult-section" style="display:none;margin-top:20px;">
+      <div class="panel">
+        <div class="panel-header"><h3 id="consult-doctor-name"><i class="fas fa-stethoscope" style="color:var(--primary)"></i> Consultation</h3></div>
+        <div class="panel-body">
+          <div class="chat-wrap" style="height:300px;">
+            <div class="chat-messages" id="consult-chat-msgs"></div>
+            <div class="chat-input">
+              <input type="text" id="consult-input" placeholder="Talk to the doctor..." onkeydown="if(event.key==='Enter')sendConsultMsg()">
+              <button class="chat-send" onclick="sendConsultMsg()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-success" onclick="endVisit()"><i class="fas fa-check-circle"></i> End Visit & Save Record</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+            visitState = { msgs: [], turn: 0, assignedDoc: null, consultLog: [], symptoms: '' };
+        }
+
+        let visitState = { msgs: [], turn: 0, assignedDoc: null, consultLog: [], symptoms: '' };
+        function sendVisitMsg() {
+            const input = document.getElementById('visit-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+            const msgs = document.getElementById('visit-chat-msgs');
+            const me = DB.patients.find(p => p.id === currentUser.id) || { name: 'Patient' };
+            msgs.innerHTML += `<div style="display:flex;justify-content:flex-end"><div class="chat-bubble cb-user"><div class="cb-label"><i class="fas fa-user"></i> You</div>${esc(msg)}</div></div>`;
+            visitState.symptoms += msg + ' ';
+            visitState.turn++;
+            msgs.scrollTop = msgs.scrollHeight;
+
+            if (visitState.turn >= 2) {
+                // Triage
+                setTimeout(() => {
+                    const code = aiTriage(visitState.symptoms);
+                    const spec = triageToSpecialty(code);
+                    const doc = DB.doctors.find(d => d.spec.toLowerCase().includes(spec.toLowerCase())) || DB.doctors[0];
+                    visitState.assignedDoc = doc;
+                    const sarahReply = doc ? `Based on what you've told me, I'm routing you to Dr. ${doc.name} (${doc.spec}). Nurse Mia will take you there now.` : `All specialists are currently with other patients. Please wait.`;
+                    msgs.innerHTML += `<div><div class="chat-bubble cb-ai"><div class="cb-label"><i class="fas fa-user-nurse"></i> Sarah</div>${esc(sarahReply)}</div></div>`;
+                    msgs.scrollTop = msgs.scrollHeight;
+
+                    if (doc) {
+                        document.getElementById('triage-result').style.display = 'block';
+                        document.getElementById('triage-text').innerHTML = `<strong>Routing to:</strong> Dr. ${esc(doc.name)}<br><strong>Specialty:</strong> ${esc(doc.spec)}<br><strong>Dept:</strong> ${esc(getDept(doc.deptId).name)}`;
+                        gsap.fromTo('#triage-result', { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: .4 });
+
+                        setTimeout(() => {
+                            document.getElementById('consult-section').style.display = 'block';
+                            document.getElementById('consult-doctor-name').innerHTML = `<i class="fas fa-stethoscope" style="color:var(--primary)"></i> Dr. ${esc(doc.name)} — ${esc(doc.spec)}`;
+                            const consultMsgs = document.getElementById('consult-chat-msgs');
+                            const firstMsg = `Hello ${me.name}, I'm Dr. ${doc.name}. I've been told about your symptoms. ${visitState.symptoms.toLowerCase().includes('pain') ? 'I can see you are in discomfort. ' : ''} Can you tell me more about when this started?`;
+                            consultMsgs.innerHTML = `<div><div class="chat-bubble cb-ai"><div class="cb-label"><i class="fas fa-user-doctor"></i> Dr. ${esc(doc.name)}</div>${esc(firstMsg)}</div></div>`;
+                            gsap.fromTo('#consult-section', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power2.out' });
+                        }, 1000);
+                    }
+                }, 900);
+            } else {
+                setTimeout(() => {
+                    const replies = ['I see. Could you describe any other symptoms you\'re experiencing?', 'Thank you for telling me that. How long have you had these symptoms?'];
+                    msgs.innerHTML += `<div><div class="chat-bubble cb-ai"><div class="cb-label"><i class="fas fa-user-nurse"></i> Sarah</div>${esc(replies[visitState.turn - 1] || replies[0])}</div></div>`;
+                    msgs.scrollTop = msgs.scrollHeight;
+                }, 700);
+            }
+        }
+
+        function sendConsultMsg() {
+            const input = document.getElementById('consult-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+            const msgs = document.getElementById('consult-chat-msgs');
+            const me = DB.patients.find(p => p.id === currentUser.id) || { name: 'Patient' };
+            msgs.innerHTML += `<div style="display:flex;justify-content:flex-end"><div class="chat-bubble cb-user"><div class="cb-label"><i class="fas fa-user"></i> You</div>${esc(msg)}</div></div>`;
+            visitState.consultLog.push({ role: 'patient', msg });
+            msgs.scrollTop = msgs.scrollHeight;
+
+            const byeLow = msg.toLowerCase();
+            if (byeLow.includes('bye') || byeLow.includes('thank you')) {
+                endVisit(); return;
+            }
+
+            setTimeout(() => {
+                const docReply = simulateDoctorReply(msg, visitState.symptoms, visitState.consultLog.length);
+                msgs.innerHTML += `<div><div class="chat-bubble cb-ai"><div class="cb-label"><i class="fas fa-user-doctor"></i> Dr. ${esc(visitState.assignedDoc ? visitState.assignedDoc.name : 'Doctor')}</div>${esc(docReply)}</div></div>`;
+                visitState.consultLog.push({ role: 'doctor', msg: docReply });
+                msgs.scrollTop = msgs.scrollHeight;
+            }, 900);
+        }
+
+        function endVisit() {
+            if (!visitState.assignedDoc) { navTo('pat-dashboard'); return; }
+            const { diag, rx } = generateAIDiagnosis(visitState.symptoms);
+            const n = nowDt();
+            DB.records.push({
+                id: DB.counters.rec++, patientId: currentUser.id, doctorId: visitState.assignedDoc.id,
+                ...n, diagnosis: diag, prescription: rx, notes: 'Auto-generated from AI hospital visit.'
+            });
+            dbSave();
+            toast('Visit complete! Medical record saved.', 'success');
+            visitState = { msgs: [], turn: 0, assignedDoc: null, consultLog: [], symptoms: '' };
+            navTo('pat-records');
+        }
+
+        function renderPatAISummary() {
+            const me = DB.patients.find(p => p.id === currentUser.id) || {};
+            const myRecs = DB.records.filter(r => r.patientId === currentUser.id);
+            setContent(`
+    <div class="page-header"><div><h2>AI Health Summary</h2><p>AI analysis of your health history</p></div></div>
+    <div class="panel"><div class="panel-body">
+      <button class="btn btn-primary" onclick="generateHealthSummary()"><i class="fas fa-robot"></i> Generate AI Summary</button>
+      <div id="ai-health-result" style="margin-top:20px;"></div>
+    </div></div>
+  `);
+        }
+        function generateHealthSummary() {
+            const myRecs = DB.records.filter(r => r.patientId === currentUser.id);
+            const me = DB.patients.find(p => p.id === currentUser.id) || {};
+            document.getElementById('ai-health-result').innerHTML = '<div style="text-align:center;padding:30px;"><div class="spinner"></div><p style="margin-top:12px;color:var(--gray-500)">Analyzing health history...</p></div>';
+            setTimeout(() => {
+                if (!myRecs.length) {
+                    document.getElementById('ai-health-result').innerHTML = '<div class="empty-state"><i class="fas fa-file-medical-alt"></i><h4>No Records Found</h4><p>Your AI summary will appear once you have medical records.</p></div>';
+                    return;
+                }
+                const diagList = myRecs.map(r => r.diagnosis).join(', ');
+                const rxList = [...new Set(myRecs.map(r => r.prescription))].join('; ');
+                const summary = generateHealthSummaryText(me, myRecs);
+                document.getElementById('ai-health-result').innerHTML = `
+      <div class="ai-result">
+        <h4><i class="fas fa-robot"></i> AI Health Summary for ${esc(me.name)}</h4>
+        <div class="diag-box"><h4><i class="fas fa-heart-pulse" style="color:var(--red)"></i> Health Overview</h4><p>${summary}</p></div>
+        <div class="diag-box"><h4><i class="fas fa-file-medical" style="color:var(--primary)"></i> Conditions Treated</h4><p>${esc(diagList)}</p></div>
+        <div class="diag-box"><h4><i class="fas fa-pills" style="color:var(--accent)"></i> Active Prescriptions</h4><p>${esc(rxList)}</p></div>
+        <p style="font-size:.78rem;color:var(--gray-400);margin-top:12px"><i class="fas fa-triangle-exclamation"></i> This is an AI-generated summary for informational purposes only. Always consult your doctor.</p>
+      </div>`;
+                gsap.fromTo('.ai-result', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'power2.out' });
+            }, 1500);
+        }
+
+        // ========================================================
+        //  AI SIMULATION FUNCTIONS
+        // ========================================================
+        function aiTriage(symptoms) {
+            const upper = symptoms.toUpperCase();
+            if (/CHEST|HEART|CARDIAC|PALPITAT|BREATHE|BREATH/i.test(upper)) return 'CARDIO';
+            if (/HEAD|MIGRAIN|BRAIN|NEURO|SEIZUR|DIZZY/i.test(upper)) return 'NEURO';
+            if (/BONE|JOINT|KNEE|ARM|BACK|SPINE|ORTHO/i.test(upper)) return 'ORTHO';
+            if (/CHILD|PEDIAT|INFANT|BABY/i.test(upper)) return 'PEDS';
+            return 'GP';
+        }
+        function triageToSpecialty(code) {
+            return { CARDIO: 'Cardiologist', NEURO: 'Neurologist', ORTHO: 'Orthopedic', PEDS: 'Pediatrician', GP: 'General' }[code] || 'General';
+        }
+
+        function generateAIDiagnosis(symptoms) {
+            const s = symptoms.toLowerCase();
+            let diag = 'General Clinical Evaluation', rx = 'Rest and follow-up recommended';
+            if (/chest|heart|cardiac/i.test(s)) { diag = 'Suspected Cardiovascular Condition'; rx = 'Aspirin 81mg daily; Refer for ECG and cardiology follow-up'; }
+            else if (/head|migraine/i.test(s)) { diag = 'Migraine Cephalalgia'; rx = 'Sumatriptan 50mg PRN; Avoid triggers; Rest in dark room'; }
+            else if (/bone|joint|knee|arm/i.test(s)) { diag = 'Musculoskeletal Complaint'; rx = 'Ibuprofen 400mg TID with food; Physical therapy referral'; }
+            else if (/fever|temperature|flu/i.test(s)) { diag = 'Febrile Illness / Viral Syndrome'; rx = 'Paracetamol 500mg Q6H; Hydration; Rest'; }
+            else if (/cough|cold|breath/i.test(s)) { diag = 'Upper Respiratory Tract Infection'; rx = 'Amoxicillin 500mg TID x5 days; Bromhexine 8mg TID'; }
+            else if (/stomach|gastro|nausea|vomit/i.test(s)) { diag = 'Acute Gastroenteritis'; rx = 'Oral rehydration solution; Domperidone 10mg TID; Bland diet'; }
+            else if (/blood pressure|hypertension/i.test(s)) { diag = 'Hypertension - Stage 1'; rx = 'Amlodipine 5mg OD; Low sodium diet; Monitor BP daily'; }
+            else if (/diabetes|sugar|glucose/i.test(s)) { diag = 'Type 2 Diabetes Mellitus - Uncontrolled'; rx = 'Metformin 500mg BD; Dietary counseling; HbA1c monitoring'; }
+            else if (/skin|rash|itch/i.test(s)) { diag = 'Dermatitis / Allergic Reaction'; rx = 'Cetirizine 10mg OD; Hydrocortisone cream 1% topical'; }
+            return { diag, rx };
+        }
+
+        function simulatePatientReply(doctorMsg, patId) {
+            const m = doctorMsg.toLowerCase();
+            const replies = [
+                'Doctor, the pain started about three days ago and it gets worse when I move.',
+                'Yes, I have been feeling this way for a week now. No fever, but I feel weak.',
+                'I take no regular medications. I am allergic to penicillin.',
+                'The pain is around a 6 out of 10. It is constant and dull.',
+                'My family has a history of hypertension. My father had a heart attack.',
+                'I have not had any surgery before. This is my first time with these symptoms.',
+                'I do not smoke. I drink occasionally. I exercise twice a week.',
+                'No, I have not traveled recently. I live locally.',
+                'I tried over-the-counter pain relief but it did not help much.',
+                'Thank you, Doctor. I will follow your instructions carefully.',
+            ];
+            if (/pain|hurt|ache/i.test(m)) return 'The pain is mostly here, Doctor. ' + replies[0];
+            if (/medication|allerg/i.test(m)) return replies[2];
+            if (/family|history/i.test(m)) return replies[4];
+            if (/smoke|drink|exercise/i.test(m)) return replies[6];
+            return replies[Math.floor(Math.random() * replies.length)];
+        }
+
+        function simulateDoctorReply(patientMsg, symptoms, turn) {
+            const s = symptoms.toLowerCase();
+            const m = patientMsg.toLowerCase();
+            const replies = [
+                'I understand. Can you point to where it hurts most?',
+                'Have you experienced anything similar in the past?',
+                'Do you take any regular medications or have any known allergies?',
+                'Based on what you have told me, I will need to run a few tests. I will prescribe some initial medication.',
+                'I recommend we monitor this closely. Please schedule a follow-up in one week.',
+                'Your symptoms are consistent with what we are seeing. I will prescribe appropriate treatment.',
+                'Please take the medication as directed and return if symptoms worsen.',
+            ];
+            if (/pain/i.test(m)) return replies[0];
+            if (/before|past/i.test(m)) return replies[1];
+            if (/medic|allerg/i.test(m)) return replies[2];
+            if (turn > 3) return replies[3 + Math.min(turn - 4, 3)];
+            return replies[Math.min(turn, replies.length - 1)];
+        }
+
+        function generateHealthSummaryText(patient, records) {
+            if (!records.length) return 'No medical history on file.';
+            const conditions = records.map(r => r.diagnosis).join(', ');
+            const visitCount = records.length;
+            const latestRec = records[records.length - 1];
+            const latestDoc = getDoc(latestRec.doctorId);
+            return `${patient.name} (Age ${patient.age}, Blood Type ${patient.blood}) has ${visitCount} medical record(s) on file. ` +
+                `Conditions documented include: ${conditions}. ` +
+                `Most recent visit was with Dr. ${latestDoc.name} regarding ${latestRec.diagnosis}, with prescription: ${latestRec.prescription}. ` +
+                `Patient is advised to maintain regular check-ups and adhere to prescribed treatments.`;
+        }
+
+        // ========================================================
+        //  LANDING PAGE ANIMATIONS
+        // ========================================================
+        function initLandingAnimations() {
+            gsap.registerPlugin();
+
+            // Hero text entrance
+            gsap.fromTo('#hero-badge', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'power3.out', delay: .2 });
+            gsap.fromTo('.hero-h1', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', delay: .35 });
+            gsap.fromTo('.hero-p', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power3.out', delay: .55 });
+            gsap.fromTo('.hero-actions', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power2.out', delay: .7 });
+
+            // Doctor ring entrance
+            gsap.fromTo('#doctor-ring', { scale: 0.6, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: 1, ease: 'back.out(1.4)', delay: .4 });
+
+            // Float floating icons
+            gsap.to('.floating-icon', { y: -10, duration: 2, ease: 'sine.inOut', repeat: -1, yoyo: true, stagger: .3 });
+            gsap.to('.floating-dot', { y: -8, x: 5, duration: 2.5, ease: 'sine.inOut', repeat: -1, yoyo: true, stagger: .5 });
+
+            // Doctor ring gentle rotation
+            gsap.to('#doctor-ring', { rotation: 2, duration: 4, ease: 'sine.inOut', repeat: -1, yoyo: true });
+
+            // Features cards
+            const fCards = document.querySelectorAll('.fc-anim');
+            fCards.forEach((card, i) => {
+                gsap.fromTo(card, { y: 60, opacity: 0 }, {
+                    y: 0, opacity: 1, duration: .6, ease: 'power2.out', delay: .1 * i,
+                    scrollTrigger: { trigger: card, start: 'top 85%' }
+                });
+            });
+
+            // Stat numbers (landing)
+            document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+                const target = parseInt(el.dataset.target);
+                gsap.fromTo({ v: 0 }, {
+                    v: target, duration: 2, ease: 'power2.out', delay: .5,
+                    onUpdate: function () { el.textContent = Math.round(this.targets()[0].v) + (target >= 100 ? '+' : ''); }
+                });
+            });
+        }
+
+        // ========================================================
+        //  GSAP ScrollTrigger polyfill (simple IntersectionObserver fallback)
+        // ========================================================
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        gsap.fromTo(e.target, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power2.out' });
+                        observer.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.fc-anim,.stat-item').forEach(el => observer.observe(el));
+        }
+
+        // ========================================================
+        //  INIT
+        // ========================================================
+        window.addEventListener('load', function () {
+            dbLoad();
+            if (DB.departments.length === 0) seedData();
+            showView('landing');
+            initLandingAnimations();
+            initScrollAnimations();
+
+            // Topbar date
+            const n = new Date();
+            document.getElementById('topbar-date').textContent = `${MONTHS[n.getMonth()]} ${n.getDate()}, ${n.getFullYear()}`;
+        });
+    </script>
+</body>
+
+</html>
